@@ -74,3 +74,27 @@ describe('the stock palette', () => {
     });
   });
 });
+
+// An unselected tab's label sits on the page. It was coloured from the border
+// ladder (--v-color-base-less-subtle, 1.61:1 in light); it must be a text token.
+// TabBar and TabsRouted are aliases of Tabs, so this stylesheet covers all three.
+describe('tab labels', () => {
+  const TABS = fs.readFileSync(path.join(__dirname, '..', 'components', 'Tabs', 'Tabs.scss'), 'utf8');
+  const tabRule = TABS.slice(TABS.indexOf('.tab {'), TABS.indexOf('border-bottom: 1px solid transparent'));
+  const colors = [...tabRule.matchAll(/color:\s*var\((--v-[a-z-]+)\)/g)].map(([, token]) => token);
+
+  it('colours the unselected label with a text token', () => {
+    expect(colors).toEqual(['--v-color-trim-subtle']);
+  });
+
+  it('needs no dark-mode override, because the token flips with the scheme', () => {
+    expect(tabRule).not.toMatch(/@include dark/);
+  });
+
+  it.each([['light', light], ['dark', dark]])('reads at AA on the page in %s, unselected and hovered', (scheme, palette) => {
+    const hover = TABS.match(/&:hover:not\(\.tab-selected\)\s*\{\s*color:\s*var\((--v-[a-z-]+)\)/)[1];
+    [...colors, hover].forEach((token) => {
+      expect(tinycolor.readability(palette[token], palette['--v-color-base'])).toBeGreaterThanOrEqual(4.5);
+    });
+  });
+});

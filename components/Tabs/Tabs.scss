@@ -26,10 +26,8 @@
   }
 
   .tab {
-    color: var(--v-color-base-less-subtle);
-    @include dark {
-      color: var(--v-color-trim-subtle);
-    }
+    // A text token, so it flips with the scheme and keeps AA (tests/contrast.test.js)
+    color: var(--v-color-trim-subtle);
     border-bottom: 1px solid transparent;
     display: block;
     font-weight: 400;

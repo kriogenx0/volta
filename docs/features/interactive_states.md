@@ -31,12 +31,12 @@ jsdom has no CSS, so these were not checked:
 
 ## Observations
 
-- **Unselected tabs are 1.61:1** in light mode, which is not readable (`docs/backlog/tabs-unselected-text-contrast.md`).
 - `ImageUploader` is keyboard operable only if the child you give it is (a button works; an avatar doesn't).
 
 ## History
 
 - 2026-11-05 to 06 (branch `backlog/audit-interactive-states`, not merged or deployed): the audit, the `Tabs`, `FileUploader` and `VideoUploadPlayer` fixes, and `asButton`.
+- 2026-11-17 (branch `backlog/tabs-unselected-text-contrast`, not merged or deployed): unselected tab labels were 1.61:1 in light mode (a border-ladder token); they now use `--v-color-trim-subtle` in both schemes, which needs no dark override. `tests/contrast.test.js` checks the label and hover colours at AA in light and dark. Not checked in a browser.
 - Not verified in a browser: how the new tab focus ring and the box buttons look, or anything in the "Not audited" list.
 
 ## Disabled and read-only controls

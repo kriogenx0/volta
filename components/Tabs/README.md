@@ -59,6 +59,7 @@ With neither `selectedTabKey` nor `selectedTabIndex` the first tab starts select
 - The selected tab is shown by its accent colour and bottom border, and assistive technology gets the state from `aria-selected` or `aria-current`. Also show the current section in the page heading.
 - The selected tab is underlined by a bar that slides and resizes to the tab you choose, at the global animation speed (`--v-anim-speed`); it does not slide on first paint, and holds still for reduced motion. The bar is decorative (`aria-hidden`).
 - Every tab shows a ring when focused with the keyboard, and the unselected ones darken on hover.
+- Unselected labels use `--v-color-trim-subtle`, a text token, so they keep 4.5:1 on the page in light and dark (`tests/contrast.test.js`).
 
 ## Do and don't
 
