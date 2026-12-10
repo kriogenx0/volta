@@ -34,6 +34,8 @@ import { Button } from 'volta';
 | `onClick` | `function` | | Called on click and on Enter or Space. |
 | `type` | `string` | `'button'` | The native `type`. Use `'submit'` for the submit button of a form. |
 | `children` | `node` | | The content. |
+| `tiny` | `bool` | | Legacy: use `size="tiny"`. Warns once. |
+| `bsStyle` | `string` | | Legacy: a Bootstrap name for the look; use `variant`. Warns once. |
 
 Any other prop is passed to the `<button>` (`aria-label`, `title`, `data-*`, ...). `full` makes the button fill its row. `bsStyle` and `tiny` are legacy spellings of `variant` and `size="tiny"`, kept for the pages that still use them; new code uses `variant` and `size`.
 

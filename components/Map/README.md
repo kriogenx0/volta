@@ -40,6 +40,16 @@ import { Map } from 'volta';
 
 `Map` only searches when `value` changes; it has no search box of its own.
 
+## setGoogleMapsKey and getGoogleMapsKey
+
+```js
+import { setGoogleMapsKey } from 'volta';
+
+setGoogleMapsKey(config.googleMapsKey); // once, at startup
+```
+
+`setGoogleMapsKey(key)` stores the Google Maps API key that `Map` and `MapSelector` load Google's script with. The library has no default key: each app passes its own, restricted to its domains in the Google Cloud console. An empty or non-string key clears it. Without a key (and without Google's script already on the page), the map shows a message instead. `getGoogleMapsKey()` returns the stored key, or `null`.
+
 ## Accessibility
 
 - Google draws the map and supplies its own pan, zoom and keyboard controls. `Map` adds no role or label, so the map is not described to a screen reader.

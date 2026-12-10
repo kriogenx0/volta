@@ -33,6 +33,7 @@ import { Dropdown } from 'volta';
 | `buttonComponent` | `element` | | Your own trigger, instead of the default `Button`. You wire its click and `aria-expanded` yourself. |
 | `children` | `node` | | The panel contents. The panel has no padding, so the contents set their own. |
 | `className` | `string` | | Added to the root element. |
+| `closeOnContentClick` | `bool` | `false` | Closes on any click inside the panel. Off, only a click on an element marked `data-dropdown-close` (a choice) closes it, so controls inside the panel stay usable. |
 | `constrainWidth` | `bool` | `false` | Makes the panel as wide as the dropdown instead of as wide as its contents. |
 | `onClick` | `function` | | Called when the default trigger is clicked. |
 | `onClose` | `function` | `null` | Called when the dropdown closes: a click in the panel, a click on the overlay, or Escape. |

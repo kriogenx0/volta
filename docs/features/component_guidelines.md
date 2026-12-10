@@ -56,4 +56,5 @@ What the rules leave to the writer, and what to cover: the props that matter fir
 
 ## History
 
-- Implemented 2026-11-06 on branch `backlog/write-design-system-component-guidelines`. Not merged or deployed.
+- Implemented 2026-11-06 on branch `backlog/write-design-system-component-guidelines`. Since merged to main.
+- 2026-12-10: Brought seven READMEs back in line with their code after later changes had made the test fail: `ActionMenu` (`aria-label`), `Button` (legacy `tiny` and `bsStyle`), `CloseButton` (`size`, `className`), `Dropdown` (`closeOnContentClick`), `NativeSelect` (`hint`, `error`) and `Map` (`setGoogleMapsKey`, `getGoogleMapsKey`). Not checked in a browser.
