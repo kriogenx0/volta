@@ -11,11 +11,14 @@ A single icon, drawn as SVG and picked by name, that takes the colour and size o
 
 ```jsx
 import { Icon } from 'volta';
+import { Rocket } from 'lucide';
 
 <>
-  <Icon type="chevron.down" aria-hidden="true" />
-  <Icon type="checkmark" size="small" aria-hidden="true" />
+  <Icon type="chevron-down" aria-hidden="true" />
+  <Icon type="check" size="small" aria-hidden="true" />
   <Icon type="trash" role="img" aria-label="Delete" />
+  <Icon type="circle" fill aria-hidden="true" />
+  <Icon type={Rocket} aria-hidden="true" />
 </>;
 ```
 
@@ -23,23 +26,20 @@ import { Icon } from 'volta';
 
 | Prop | Type | Default | Notes |
 | --- | --- | --- | --- |
-| `type` | `string` | | Required. The icon name: any key of `svgIcons.js` (`chevron.down`, `xmark`, `trash`, `checkmark.circle.fill`, ...; the styleguide shows them all), or one of the older font names in `icons.js` that have no drawing yet. |
-| `size` | `'small'` | | `Icon.sizes` lists the options. `'small'` is 80% of the surrounding text size; without it the glyph is the text size. |
+| `type` | `string` or Lucide icon node | | Required. A name from `lucideIcons.js` (Lucide's own names: `chevron-down`, `x`, `trash`, `circle-check`, ...; the styleguide's Icons page shows them all), or any icon node imported from `lucide`. |
+| `size` | `'small'` | | `Icon.sizes` lists the options. `'small'` is 80% of the surrounding text size; without it the icon is the text size. |
+| `fill` | `bool` | `false` | Fills the shape in the text colour, for a solid outline such as `circle` or `star`. |
 | `className` | `string` | | Added to the `<i>`. |
 
-Any other prop (`aria-hidden`, `role`, `aria-label`, `title`, `data-*`) goes to the `<i>`. A name is looked up as an SVG drawing first, then in the legacy font map, then as an SF Symbol. An unknown name logs "Icon type not recognized" and renders an empty `<i>`.
+Any other prop (`aria-hidden`, `role`, `aria-label`, `title`, `data-*`) goes to the `<i>`. An unknown name logs "Icon type not recognized" and renders an empty `<i>`.
 
-## The drawings
+## The icons
 
-About 60 icons are drawn on a 24 x 24 grid with a 1.75 stroke and round ends (`components/Icon/svgIcons.js`): arrows and chevrons, `xmark`, `plus`, `minus`, `checkmark`, circles and status marks, a document, folder, gear, bell, person, envelope, phone, star, heart, bookmark, flag, globe, clock, image, clipboard, camera, trash, pencil, search and more. Names follow SF Symbols, and the older names for the same thing (`close`, `multiply`, `times`, `x` for `xmark`; `check`; `search`; `mail`) draw the same icon.
-
-A **filled** icon (`circle.fill`, `checkmark.circle.fill`, `star.fill`, `folder.fill`, ...) is a solid shape in the text colour with its glyph cut out in the page colour (`--v-icon-knockout`, which is `--v-color-base` unless you set it). `spinner` is an open ring that turns, and holds still for reduced motion.
-
-Names with no drawing yet (brand logos such as `facebook`, devices such as `applewatch`) still use the fonts below.
+Every icon comes from [Lucide](https://lucide.dev) (ISC licence) and is drawn as inline SVG on a 24 x 24 grid with a 2px stroke and round ends, so it needs no font. About 60 are named in `components/Icon/lucideIcons.js`; `close` and `spinner` are other names for `x` and `loader-circle`. The spinner turns, and holds still for reduced motion. To add a named icon, import it from `lucide` in that file under its Lucide name.
 
 ## Theming
 
-The icon is drawn with the text colour of its parent, so it follows the theme: set the colour on the parent, not on the icon. A drawn icon needs no font. The few names with no drawing use the `Volta Icons` font (legacy names) or the `SF_Symbol` and `SF Pro` fonts (SF-Symbols characters); the library names these fonts but does not load them (it has no `@font-face` for them), so the host page has to supply them or those glyphs do not show.
+The icon is drawn with the text colour of its parent, so it follows the theme: set the colour on the parent, not on the icon.
 
 ## Accessibility
 
@@ -49,7 +49,7 @@ The icon is drawn with the text colour of its parent, so it follows the theme: s
 
 ## Do and don't
 
-- Do use a name from the styleguide's grid; an unknown name shows nothing.
+- Do use a name from the styleguide's Icons page; an unknown name shows nothing.
 - Do pair an icon with a text label wherever space allows.
 - Don't set the colour or size with inline `style`; use the parent's text colour and `size`.
 - Don't use an icon as a button by itself; use `IconButton`.

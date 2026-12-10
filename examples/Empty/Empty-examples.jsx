@@ -15,7 +15,7 @@ const LoadingThenEmpty = () => {
 
 export default {
   name: 'Empty',
-  description: 'A placeholder for empty states: zero data, no results, and so on. It is soft, muted text. icon puts a large drawn icon above the message (questionmark is a big question mark), and loading shows a Loader with the message as its caption, then the message itself when it stops.',
+  description: 'A placeholder for empty states: zero data, no results, and so on. It is soft, muted text. icon puts a large drawn icon above the message (circle-question-mark is a question mark in a circle), and loading shows a Loader with the message as its caption, then the message itself when it stops.',
   examples: [
     {
       name: 'Empty state',
@@ -24,8 +24,8 @@ export default {
     },
     {
       name: 'With a big question mark',
-      code: '<Empty icon="questionmark">We couldn\'t find that page.</Empty>',
-      output: <Empty icon="questionmark">We couldn't find that page.</Empty>
+      code: '<Empty icon="circle-question-mark">We couldn\'t find that page.</Empty>',
+      output: <Empty icon="circle-question-mark">We couldn't find that page.</Empty>
     },
     {
       name: 'Loading',

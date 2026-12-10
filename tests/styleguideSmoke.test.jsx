@@ -7,7 +7,7 @@ import { Theme } from '../components';
 import VoltaDocs from '../styleguide/views/VoltaDocs';
 import components from '../styleguide/views/ComponentExamples/components';
 import groups from '../styleguide/views/ComponentExamples/componentGroups';
-import { iconNames } from '../components/Icon/svgIcons';
+import { iconNames } from '../components/Icon/lucideIcons';
 
 // A smoke test of the styleguide as a whole, in light and dark: the shell renders,
 // every page opens, every component in the sidebar opens with all of its examples,
@@ -326,23 +326,23 @@ describe('the Icons page', () => {
     const pages = [...within(screen.getByRole('navigation', { name: 'Styleguide sections' })).getAllByRole('button')].map((button) => button.textContent);
     expect(pages.indexOf('Icons')).toBe(pages.indexOf('Examples') + 1);
     expect(tileNames(container)).toEqual(iconNames);
-    container.querySelectorAll('.icons-tile .icon-svg').forEach((icon) => expect(icon.querySelector('svg path')).toBeInTheDocument());
+    container.querySelectorAll('.icons-tile .icon-svg').forEach((icon) => expect(icon.querySelector('svg').firstChild).toBeInTheDocument());
     expect(container.querySelectorAll('.icons-tile .icon-svg')).toHaveLength(iconNames.length);
   });
 
   it('shows the usage of the chosen icon, and the other names it answers to', () => {
     const { container } = open();
-    fireEvent.click(screen.getByRole('button', { name: 'xmark' }));
-    expect(screen.getByRole('button', { name: 'xmark' })).toHaveAttribute('aria-pressed', 'true');
-    expect(container.querySelector('.icons-detail h3')).toHaveTextContent('xmark');
-    expect(container.querySelector('.icons-detail')).toHaveTextContent('<Icon type="xmark" aria-hidden="true" />');
-    ['close', 'multiply', 'times'].forEach((alias) => expect(container.querySelector('.icons-detail-aliases')).toHaveTextContent(alias));
+    fireEvent.click(screen.getByRole('button', { name: 'x' }));
+    expect(screen.getByRole('button', { name: 'x' })).toHaveAttribute('aria-pressed', 'true');
+    expect(container.querySelector('.icons-detail h3')).toHaveTextContent('x');
+    expect(container.querySelector('.icons-detail')).toHaveTextContent('<Icon type="x" aria-hidden="true" />');
+    ['close'].forEach((alias) => expect(container.querySelector('.icons-detail-aliases')).toHaveTextContent(alias));
   });
 
   it('searches by any of an icon\'s names', () => {
     const { container } = open();
     fireEvent.change(screen.getByRole('searchbox', { name: 'Search icons' }), { target: { value: 'close' } });
-    expect(tileNames(container)).toEqual(['xmark']);
+    expect(tileNames(container)).toEqual(['x']);
     expect(screen.getByRole('status')).toHaveTextContent(`1 of ${iconNames.length} icons`);
     fireEvent.change(screen.getByRole('searchbox', { name: 'Search icons' }), { target: { value: 'zzzz' } });
     expect(tileNames(container)).toEqual([]);

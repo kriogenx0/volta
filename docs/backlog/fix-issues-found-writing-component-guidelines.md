@@ -10,7 +10,7 @@ Writing `components/<Name>/README.md` for every component (docs/features/compone
 ## Behaviour bugs
 
 - **ComboBox:** ArrowDown or ArrowUp with no matches sets `highlightedIndex` to `NaN` (`% 0`). It forwards no `aria-label`, `id` or `name`, and has no combobox ARIA.
-- **FilePicker:** with `multiple`, later picks push into the same state array and call `setFiles` with it, so React skips the re-render and the new file may not show. `loadIcon` asks `Icon` for `file`, `volume-up` and `video-camera`, which `icons.js` lacks (blank icon, "Icon type not recognized" in the console). The remove button has no `aria-label`.
+- **FilePicker:** with `multiple`, later picks push into the same state array and call `setFiles` with it, so React skips the re-render and the new file may not show. The remove button has no `aria-label`.
 - **FileUploader, VideoUploadPlayer:** `allowDragAndDrop={false}` only removes the page-wide cue; the box still accepts drops (VideoUploadPlayer's `handleDrop` also never calls `preventDefault`). `FileUploader`'s `onChange` is unguarded and `multiple` and `complete` are read but not in `propTypes`. VideoUploadPlayer throws on click while `percent` is set if `onCancel` is missing.
 - **NumericField:** with the default `onBlurFormat="integer"`, 7.8 shows as 8 on first render, 12.5 becomes 13 on blur and an empty field becomes `0`. The default typing regex rejects `-`, so negatives can't be typed.
 - **Calendar:** the highlighted day stays on the same day of the month while paging months. `Calendar` and `DatePicker` each carry their own slightly different copy of `Dater.js` and `Calendar.scss`.
@@ -26,7 +26,7 @@ Writing `components/<Name>/README.md` for every component (docs/features/compone
 - **Loader:** `propTypes` omits `message`, `tiny` and `inline`, which it reads; `size="large"` has no CSS of its own.
 - **Slider:** the default `max` is 2, not 100 (documented as is; confirm it is intended).
 - **Tabs:** `activeClassName` is declared but never read.
-- **ListDefinitions:** no `propTypes`. **FullView:** the component is named `SplitView` in its file, no `propTypes`, no `index.js`, measures with `offsetTop` (relative to the offset parent) only on mount and on resize. **FormRow:** declares `isValid` but never reads it. **Field:** `stack` adds a `field-stack` class with no CSS. **Label:** has no stylesheet (the unused `Label.scss`, which styled a class it doesn't render, was deleted), so it has no styling. **RadioGroup:** renders its own bare radios, not `Radio`, and has no `disabled`, name or group role. **MobilePhone:** `.phone-display` has no height cap, so it never scrolls vertically. **Icon examples:** `Icon-examples.jsx` lists names `icons.js` doesn't have (`bell`, `heart`, `person`, `arrow.right`, ...) and uses `size="large"`, which `Icon.sizes` rejects.
+- **ListDefinitions:** no `propTypes`. **FullView:** the component is named `SplitView` in its file, no `propTypes`, no `index.js`, measures with `offsetTop` (relative to the offset parent) only on mount and on resize. **FormRow:** declares `isValid` but never reads it. **Field:** `stack` adds a `field-stack` class with no CSS. **Label:** has no stylesheet (the unused `Label.scss`, which styled a class it doesn't render, was deleted), so it has no styling. **RadioGroup:** renders its own bare radios, not `Radio`, and has no `disabled`, name or group role. **MobilePhone:** `.phone-display` has no height cap, so it never scrolls vertically. **Icon examples:** uses `size="large"`, which `Icon.sizes` rejects.
 
 ## Accessibility and keyboard
 
@@ -53,7 +53,7 @@ Writing `components/<Name>/README.md` for every component (docs/features/compone
 - **Hard-coded colours:** `Badge` icon variants (`check`, `bluecheck`, `x`), `GlobalNav` (`#333`, `#fff`, `#aaa`, `#888`), `Loader` variants (`#333`, `#09c`, `#E08764`, `#1fbeca`, ...), `NavBar` (`color: black`, unreadable in dark mode), `Tooltip` (`legacy-color('dark-gray')`). `Badge` ignores `style`.
 - **Z-index numbers:** `Drawer` uses -1000, 50, 100, 200.
 - **Legacy `$color_*` variables:** Select, TextField, Tabs, Tag, TagInput, Toggle, Radio. **Off-scale spacing:** `ListDefinitions.scss` 15px.
-- **Font Awesome:** `FileUploader` and `ImagePicker` render `fa fa-*` classes with no Font Awesome CSS. **Icon fonts:** `Icon.scss` names `Volta Icons` and `SF_Symbol`/`SF Pro`, with no `@font-face` in the repo, so the host page has to supply them.
+- **Font Awesome:** `FileUploader` and `ImagePicker` render `fa fa-*` classes with no Font Awesome CSS.
 - **Dialog:** its Save button is always `primary`, so a destructive confirm has no danger variant. **BaseForm:** its submit is a native element with `btn btn-primary`, not Volta's `Button`.
 - **Map:** the Google Maps key is hard-coded in `Map.jsx` and the script loads from the network.
 

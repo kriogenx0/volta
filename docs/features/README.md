@@ -15,7 +15,7 @@ One doc per feature, as it exists in the code (see [docs/rules/feature-docs.md](
 - [Form fields](form_fields.md): label, hint and error connected to the control for assistive technology: Field, FieldRow, FieldHint, TextBox, Select, Toggle, Checkbox.
 - [Button](button.md): `variant`, `size` and `type`, and the deprecated `bsStyle`, `tiny` and `type="primary"` (they warn once and still work).
 - [Overlays](overlays.md): Modal, ModalDialog, Dialog, Alert, PopOver, Overlay and Drawer; page scroll lock, focus trap and restore, and which ones are modal.
-- [Icons](icons.md): how `Icon` draws a symbol (inline SVG, icon font, or SF Symbols), which of them show without a font, and `FileUtil.size`.
+- [Icons](icons.md): `Icon` draws Lucide icons as inline SVG by name or node, with no font; and `FileUtil.size`.
 - [Motion](motion.md): one speed for every transition, and what the OS reduce-motion setting does.
 - [Rich text](rich_text.md): the `RichText` editor: paragraph and inline styles, keyboard shortcuts, Markdown-style typing, the HTML it keeps, click to edit.
 - [Theming](theming.md): replace the whole look with a theme object or a preset; light and dark; custom accent; the styleguide Theme dropdown.

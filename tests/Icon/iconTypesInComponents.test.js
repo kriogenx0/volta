@@ -1,13 +1,13 @@
 const fs = require('fs');
 const path = require('path');
 
-import svgIcons from '../../components/Icon/svgIcons';
+import lucideIcons from '../../components/Icon/lucideIcons';
 
-// Every icon a component draws must be an inline SVG: the "Volta Icons" and SF Symbols
-// fonts aren't shipped, so a type with only a font glyph draws nothing on most devices.
+// Every icon a component names must be in lucideIcons.js: a name that isn't there draws
+// an empty icon and only logs a warning.
 //
 // This reads the component sources for the types they pass to <Icon> and for the icon
-// tables that feed it, so a new icon that has no drawing fails here, naming the file.
+// tables that feed it, so a name with no drawing fails here, naming the file.
 // It sees string literals only; a type built at run time is not found.
 
 const COMPONENTS = path.join(__dirname, '..', '..', 'components');
@@ -41,11 +41,11 @@ const used = sourceFiles(COMPONENTS).flatMap((file) => {
 describe('the icons components use', () => {
   it('finds the icons the components draw', () => {
     const types = used.map(([type]) => type);
-    expect(types).toEqual(expect.arrayContaining(['xmark', 'chevron.down', 'ellipsis', 'trash', 'video-camera', 'exclamationsolid']));
+    expect(types).toEqual(expect.arrayContaining(['x', 'chevron-down', 'ellipsis', 'trash', 'video', 'triangle-alert']));
     expect(used.length).toBeGreaterThan(25);
   });
 
   it.each(used)('%s has an SVG drawing (used in %s)', (type) => {
-    expect(Object.keys(svgIcons)).toContain(type);
+    expect(Object.keys(lucideIcons)).toContain(type);
   });
 });

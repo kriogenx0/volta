@@ -12,7 +12,7 @@ const IndicatorDot = ({ className, variant, size, ...otherProps }) => {
 
   return (
     <div {...props}>
-      <Icon type='circle.fill' />
+      <Icon type="circle" fill />
     </div>
   );
 };

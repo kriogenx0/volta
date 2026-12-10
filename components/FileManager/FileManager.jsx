@@ -21,7 +21,7 @@ const FileManager = ({ files, loadingFiles, onFileSelect, onPathBack, path }) =>
     <div className="volta-file_manager">
       <div className='l-row'>
         <Button onClick={onPathBack} disabled={!onPathBack} aria-label="Back to the parent folder">
-          <Icon type='chevron.backward.circle.fill' aria-hidden="true" />
+          <Icon type="circle-chevron-left" aria-hidden="true" />
         </Button>
         <div className='path'>
           {pathComponents.length > 0 ? pathComponents.map((p, i) => (
@@ -37,7 +37,7 @@ const FileManager = ({ files, loadingFiles, onFileSelect, onPathBack, path }) =>
             map(files, file => (
               <button type="button" key={file} className='file' onClick={() => onFileSelect && onFileSelect(file)}>
                 <span className='file-icon'>
-                  <Icon type={FileUtil.isDirectory(file) ? 'folder.fill' : 'doc.fill'} aria-hidden="true" />
+                  <Icon type={FileUtil.isDirectory(file) ? 'folder' : 'file'} aria-hidden="true" />
                 </span>
                 {FileUtil.stripTrailingSlash(file)}
               </button>

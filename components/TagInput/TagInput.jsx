@@ -52,7 +52,7 @@ const TagInput = ({ tags, value, onChange, removable = false, ...props }) => {
                 aria-label={`Remove ${tag}`}
                 onClick={() => handleRemoveTag(tag)}
               >
-                <Icon type="xmark" aria-hidden="true" />
+                <Icon type="x" aria-hidden="true" />
               </button>
             )}
           </span>

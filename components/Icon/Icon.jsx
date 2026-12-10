@@ -1,66 +1,33 @@
+import { createElement } from 'react';
 import PropTypes from 'prop-types';
 
-import icons, { unicodeIcons } from './icons';
-import svgIcons from './svgIcons';
+import lucideIcons from './lucideIcons';
 import './Icon.scss';
 
-// An icon is drawn one of three ways, found by `type`: inline SVG (svgIcons.js,
-// needs no font), a glyph from the "Volta Icons" font (icons.js), or an SF
-// Symbols character (unicodeIcons). SVG is tried first and covers the icons the
-// library and its examples use; the other two only show where those fonts are
-// available, which the library doesn't load.
-const Icon = ({ type, className, size, ...otherProps }) => {
+// An icon drawn as inline SVG from Lucide, so it needs no font. `type` is a name from
+// lucideIcons.js, or any Lucide icon node imported from 'lucide'.
+const Icon = ({ type, className, size, fill = false, ...otherProps }) => {
+  const named = typeof type === 'string';
+  const node = named ? lucideIcons[type] : type;
 
-  const paths = svgIcons[type];
+  if (!Array.isArray(node)) console.warn('Icon type not recognized. type: ' + type);
 
-  let icon;
-  let useUnicode = false;
-  if (!paths) {
-    if (icons[type]) {
-      icon = icons[type];
-    } else if (unicodeIcons[type]) {
-      useUnicode = true;
-      icon = unicodeIcons[type];
-    }
-
-    if (!icon) console.warn("Icon type not recognized. type: " + type)
-  }
-
-  let clsName = 'volta-icon icon' +
-    (useUnicode ? ' icon-unicode sf-symbol' : '') +
-    (paths ? ' icon-svg' : '') +
+  const clsName = 'volta-icon icon' +
+    (node ? ' icon-svg' : '') +
+    (fill ? ' icon--fill' : '') +
     (className ? ' ' + className : '') +
-    (type && !useUnicode ? ` icon-${type}` : '') +
+    (named ? ` icon-${type}` : '') +
     (size ? ` icon-${size}` : '')
   ;
 
-  let iProps = {
-    className: clsName,
-    "data-type": type,
-    ...otherProps,
-  };
-
-  if (paths) {
-    iProps.children = (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
-        {paths.map((shape) => {
-          if (typeof shape === 'string') return <path key={shape} d={shape} />;
-          // A solid shape, or a stroke in the page colour cut out of one
-          if (shape.fill) return <path key={shape.d} d={shape.d} className="icon-fill" fill="currentColor" stroke="none" />;
-          return <path key={shape.d} d={shape.d} className="icon-knockout" />;
-        })}
-      </svg>
-    );
-  } else if (useUnicode) {
-    iProps.children = icon;
-  } else {
-    iProps.style = {
-      content: icon
-    };
-  }
-
   return (
-    <i {...iProps} />
+    <i className={clsName} data-type={named ? type : undefined} {...otherProps}>
+      {Array.isArray(node) && (
+        <svg viewBox="0 0 24 24" fill={fill ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+          {node.map(([tag, attrs], index) => createElement(tag, { key: index, ...attrs }))}
+        </svg>
+      )}
+    </i>
   );
 };
 
@@ -69,11 +36,12 @@ Icon.sizes = ['small'];
 Icon.propTypes = {
   className: PropTypes.string,
   type: PropTypes.oneOfType([
-    PropTypes.oneOf(Object.keys(svgIcons)),
-    PropTypes.oneOf(Object.keys(icons)),
-    PropTypes.oneOf(Object.keys(unicodeIcons))
+    PropTypes.oneOf(Object.keys(lucideIcons)),
+    PropTypes.array
   ]).isRequired,
-  size: PropTypes.oneOf(Icon.sizes)
+  size: PropTypes.oneOf(Icon.sizes),
+  // Fills the shape in the text colour; for solid outlines such as circle or star
+  fill: PropTypes.bool
 };
 
 export default Icon;

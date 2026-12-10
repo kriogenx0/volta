@@ -6,7 +6,7 @@ import FileUploader from '../../components/FileUploader/FileUploader';
 describe('FileUploader icons', () => {
   it('offers an upload arrow when there is no file yet', () => {
     const { container } = render(<FileUploader />);
-    const icon = container.querySelector('.action i.icon-arrow-up-circle');
+    const icon = container.querySelector('.action i.icon-circle-arrow-up');
     expect(icon).toBeInTheDocument();
     expect(icon.querySelector('svg path')).toBeInTheDocument();
     expect(icon).toHaveAttribute('aria-hidden', 'true');
@@ -14,8 +14,8 @@ describe('FileUploader icons', () => {
 
   it('offers a cancel cross while an upload is in progress, and no upload arrow', () => {
     const { container } = render(<FileUploader fileName="photo.png" percent={40} />);
-    expect(container.querySelector('.action i.icon-times-circle svg')).toBeInTheDocument();
-    expect(container.querySelector('i.icon-arrow-up-circle')).toBeNull();
+    expect(container.querySelector('.action i.icon-circle-x svg')).toBeInTheDocument();
+    expect(container.querySelector('i.icon-circle-arrow-up')).toBeNull();
   });
 
   it('shows neither once a file is chosen and nothing is uploading', () => {

@@ -22,7 +22,7 @@ const Tag = ({ children, deletable, onClick }) => {
 
   return (
     <span className={className} onClick={onClick} {...interactiveProps}>
-      {children} {deletable && <Icon type='xmark' aria-hidden="true" /> }
+      {children} {deletable && <Icon type='x' aria-hidden="true" /> }
     </span>
   );
 };

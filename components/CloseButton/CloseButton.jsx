@@ -15,7 +15,7 @@ const CloseButton = ({ 'aria-label': ariaLabel = 'Close', size = 'md', className
     aria-label={ariaLabel}
     {...props}
   >
-    <Icon type="xmark" aria-hidden="true" />
+    <Icon type="x" aria-hidden="true" />
   </Button>
 );
 

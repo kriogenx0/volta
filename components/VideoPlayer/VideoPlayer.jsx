@@ -85,7 +85,7 @@ const VideoPlayer = ({
   if (status == 'loading') {
     icon = <Loader />;
   } else if (status == 'failed' || !src) {
-    icon = <Icon type='video.slash' />;
+    icon = <Icon type="video-off" />;
   }
 
   // An empty src or poster would make the browser fetch the page itself, so

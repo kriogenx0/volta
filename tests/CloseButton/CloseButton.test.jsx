@@ -76,10 +76,10 @@ describe('CloseButton', () => {
 });
 
 describe('CloseButton icon', () => {
-  it('is the xmark icon, hidden from assistive technology', () => {
+  it('is the x icon, hidden from assistive technology', () => {
     const { container } = render(<CloseButton />);
     const icon = container.querySelector('.volta-icon');
-    expect(icon).toHaveAttribute('data-type', 'xmark');
+    expect(icon).toHaveAttribute('data-type', 'x');
     expect(icon).toHaveClass('icon-svg');
     expect(icon).toHaveAttribute('aria-hidden', 'true');
   });

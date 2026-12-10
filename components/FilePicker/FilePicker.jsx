@@ -22,9 +22,9 @@ const noop = () => {};
 
 // The icon for each kind of file (typeClass); anything else is a plain file
 const FILE_ICONS = {
-  audio: 'volume-up',
+  audio: 'volume-2',
   image: 'image',
-  video: 'video-camera',
+  video: 'video',
   file: 'file'
 };
 
@@ -138,7 +138,7 @@ const FilePicker = ({
             </div>
             <div className="file-name">{file.name}</div>
             <Button onClick={() => handleRemoveFile(file)}>
-              <Icon type="xmark" />
+              <Icon type="x" />
             </Button>
           </div>
         );
