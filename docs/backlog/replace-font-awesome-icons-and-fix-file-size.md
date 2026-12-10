@@ -11,7 +11,7 @@ Done on the branch above (see `docs/features/icons.md`):
 - `ImagePicker`, `Message` and `FileUploader` no longer use Font Awesome classes. They use `Icon`, which now draws six icons as inline SVG (`trash`, `spinner`, `cloud-upload`, `check-circle`, `times-circle`, `arrow-up-circle`) with no font involved. `tests/noFontAwesome.test.js` keeps `fa-` classes out.
 - `FileUtil.size` no longer calls an undefined function; it writes decimal sizes and is tested.
 
-The task's plan to "use the library's own `Icon`" had a catch: `Icon`'s own font and SF Symbols icons also show nothing without fonts the library does not ship. So the three components use the new SVG icons, and the wider problem is its own task, `icons-show-only-where-sf-fonts-are-installed`.
+Every icon now comes from Lucide (see `docs/features/icons.md`), so the six names above are now `trash`, `spinner`, `cloud-upload`, `circle-check`, `circle-x` and `circle-arrow-up`.
 
 ## Unverified
 

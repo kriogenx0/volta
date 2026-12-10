@@ -8,8 +8,8 @@ import './Empty.scss';
 
 // A place with nothing to show. `loading` swaps the message for a Loader (the message
 // becomes its caption), so a list can say "Loading" and then "No results" with one
-// component. `icon` puts a large drawn icon above the message; "questionmark" is a big
-// question mark.
+// component. `icon` puts a large drawn icon above the message, such as
+// "circle-question-mark".
 const Empty = ({ children, loading = false, icon }) => (
   <div
     className={`volta-empty${loading ? ' volta-empty--loading' : ''}`}
@@ -32,7 +32,7 @@ Empty.propTypes = {
   children: PropTypes.node,
   // Show a Loader instead of the message and icon
   loading: PropTypes.bool,
-  // The name of a drawn icon to show large above the message, such as "questionmark"
+  // The name of a drawn icon to show large above the message, such as "circle-question-mark"
   icon: PropTypes.string
 };
 

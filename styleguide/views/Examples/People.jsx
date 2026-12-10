@@ -23,7 +23,7 @@ const People = () => {
       <TextBox type="search" aria-label="Search people" placeholder="Search by name or email" value={query} onChange={(event) => setQuery(event.target.value)} />
 
       {shown.length === 0 ? (
-        <Empty icon="questionmark">No one matches &ldquo;{query.trim()}&rdquo;.</Empty>
+        <Empty icon="circle-question-mark">No one matches &ldquo;{query.trim()}&rdquo;.</Empty>
       ) : (
         <List card>
           {shown.map((person) => (

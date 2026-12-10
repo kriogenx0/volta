@@ -9,10 +9,10 @@ import './ToastMessage.scss';
 const DEFAULT_DURATION = 4000;
 
 const VARIANT_ICONS = {
-  info: 'infocircle',
-  success: 'checkcircle',
-  warning: 'exclamation',
-  error: 'exclamationsolid'
+  info: 'info',
+  success: 'circle-check',
+  warning: 'triangle-alert',
+  error: 'circle-alert'
 };
 
 let nextId = 0;

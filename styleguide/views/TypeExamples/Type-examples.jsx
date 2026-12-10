@@ -17,7 +17,7 @@ const TypeExamples = () => (
   <section className="view-type">
     <header className="section-header">
       <h2>Typography</h2>
-      <p>Volta uses SF Pro with intelligent fallbacks for non-Apple platforms.</p>
+      <p>Volta uses each platform's own interface font (system-ui), with fallbacks for older browsers.</p>
     </header>
 
     <div className="panel type-section">
@@ -29,12 +29,12 @@ const TypeExamples = () => (
         <tbody>
           <tr>
             <td><strong>Body</strong></td>
-            <td><code>SF Pro Text, -apple-system, Helvetica Neue</code></td>
+            <td><code>system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial</code></td>
             <td>The quick brown fox jumps over the lazy dog</td>
           </tr>
           <tr>
             <td><strong>Headings</strong></td>
-            <td><code>SF Pro Display, -apple-system, Helvetica Neue</code></td>
+            <td><code>system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial</code></td>
             <td className="type-sample--heading">
               The quick brown fox
             </td>

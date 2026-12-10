@@ -96,14 +96,14 @@ const FileUploader = ({
       </div>
       { readyToUpload ?
           <div className='action' {...asButton(handleFileSelect)}>
-            <Icon type="arrow-up-circle" aria-hidden="true" />
+            <Icon type="circle-arrow-up" aria-hidden="true" />
             <span> Upload</span>
           </div>
         : null
       }
       { inProgress ?
           <div className='action' {...asButton(onCancel)} aria-label="Cancel upload">
-            <Icon type="times-circle" aria-hidden="true" />
+            <Icon type="circle-x" aria-hidden="true" />
           </div>
         : null
       }

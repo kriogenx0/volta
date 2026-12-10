@@ -29,7 +29,7 @@ const ClipboardHover = ({ children }) => {
       </div>
       <div className='clipboard_hover-icon'>
         <Button size="tiny" onClick={handleClick} aria-label="Copy to clipboard" title="Copy to clipboard">
-          <Icon type='list.clipboard' aria-hidden="true" />
+          <Icon type="clipboard-list" aria-hidden="true" />
         </Button>
       </div>
     </div>

@@ -1,5 +1,5 @@
 import Icon from '../../components/Icon/Icon';
-import { aliasesOf, iconNames } from '../../components/Icon/svgIcons';
+import { aliasesOf, iconNames } from '../../components/Icon/lucideIcons';
 
 import './Icon-examples.scss';
 
@@ -21,25 +21,25 @@ const IconGrid = () => (
 
 export default {
   name: 'Icon',
-  description: 'Icons by name, drawn as inline SVG: they need no font, take the text colour and size (1em), and the spinner turns. A name follows SF Symbols where there is one (chevron.down, xmark, trash), and the older names (close, multiply, check) draw the same icons. A filled icon (circle.fill, checkmark.circle.fill) cuts its glyph out in the page colour. The grid shows every icon.',
+  description: 'Icons by name, from Lucide (ISC licence) and drawn as inline SVG: they need no font, take the text colour and size (1em), and the spinner turns. Names are Lucide\'s own (chevron-down, x, trash); close and spinner are other names for x and loader-circle. fill fills a solid outline such as circle or star. Any other Lucide icon can be passed as its node. The grid shows every named icon.',
   examples: [
     {
       name: 'Every icon',
       code: `<Icon type="trash" />
 <Icon type="spinner" />
 <Icon type="cloud-upload" />
-<Icon type="chevron.down" />
-<Icon type="checkmark.circle.fill" />`,
+<Icon type="chevron-down" />
+<Icon type="star" fill />`,
       output: <IconGrid />
     },
     {
       name: 'Colour and size follow the text',
-      code: `<span style={{ color: 'green', fontSize: 32 }}><Icon type="check-circle" aria-hidden="true" /> Saved</span>
-<span style={{ color: 'crimson', fontSize: 32 }}><Icon type="times-circle" aria-hidden="true" /> Failed</span>`,
+      code: `<span style={{ color: 'green', fontSize: 32 }}><Icon type="circle-check" aria-hidden="true" /> Saved</span>
+<span style={{ color: 'crimson', fontSize: 32 }}><Icon type="circle-x" aria-hidden="true" /> Failed</span>`,
       output: (
         <div className="example-row example-row--wide">
-          <span className="example-icon_status example-icon_status--ok"><Icon type="check-circle" aria-hidden="true" /> Saved</span>
-          <span className="example-icon_status example-icon_status--error"><Icon type="times-circle" aria-hidden="true" /> Failed</span>
+          <span className="example-icon_status example-icon_status--ok"><Icon type="circle-check" aria-hidden="true" /> Saved</span>
+          <span className="example-icon_status example-icon_status--error"><Icon type="circle-x" aria-hidden="true" /> Failed</span>
         </div>
       )
     },

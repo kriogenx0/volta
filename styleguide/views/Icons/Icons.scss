@@ -1,0 +1,63 @@
+// A grid of icon tiles and the chosen icon's usage. Colours come from the theme tokens.
+.view-icons {
+  max-width: 960px;
+  padding: 12px 0 56px;
+
+  .icons-hero {
+    padding: 32px 0 16px;
+
+    h1 { margin: 0 0 12px; }
+    p { max-width: 640px; }
+  }
+
+  .icons-count,
+  .icons-empty {
+    color: var(--v-color-trim-subtle);
+  }
+
+  .icons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+    gap: var(--v-space-2);
+  }
+
+  .icons-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--v-space-2);
+    padding: var(--v-space-4) var(--v-space-2) var(--v-space-3);
+    border: 1px solid var(--v-color-base-subtle);
+    border-radius: var(--v-radius-lg);
+    background: transparent;
+    color: inherit;
+    font-size: 24px;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color var(--v-anim-speed) var(--v-anim-ease), border-color var(--v-anim-speed) var(--v-anim-ease);
+
+    // Colour only: the tile never changes size or position
+    &:hover { border-color: var(--v-accent); background: var(--v-accent-subtle); }
+
+    &--chosen { border-color: var(--v-accent); }
+  }
+
+  .icons-tile-name {
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+
+  .icons-detail {
+    display: flex;
+    align-items: center;
+    gap: var(--v-space-5);
+    margin-top: var(--v-space-5);
+    padding: var(--v-space-4);
+    border-top: 1px solid var(--v-color-base-subtle);
+
+    h3 { margin: 0 0 8px; }
+    pre { margin: 0; white-space: pre-wrap; }
+  }
+
+  .icons-detail-icon { font-size: 48px; }
+}

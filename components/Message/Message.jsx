@@ -21,12 +21,12 @@ const Message = ({ type, message, children, role }) => {
 Message.typeDetails = {
   success: {
     className: 'volta-message-success',
-    icon: 'check-circle',
+    icon: 'circle-check',
     role: 'status'
   },
   error: {
     className: 'volta-message-error',
-    icon: 'times-circle',
+    icon: 'circle-x',
     role: 'alert'
   }
 };

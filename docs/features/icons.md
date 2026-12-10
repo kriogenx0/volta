@@ -1,47 +1,41 @@
 # Icons
 
-`Icon` draws a small symbol by name: `<Icon type="trash" />`. It draws it one of three ways, found by `type`, and which way matters, because only one of them works everywhere.
+`Icon` draws a small symbol by name: `<Icon type="trash" />`. Every icon comes from [Lucide](https://lucide.dev) (ISC licence, the `lucide` package) and is drawn as inline SVG, so it shows everywhere with no font.
 
 ## How an icon is drawn
 
-| Way | Types | Shows | Source |
-| --- | --- | --- | --- |
-| Inline SVG | `trash`, `spinner`, `cloud-upload`, `check-circle`, `times-circle`, `arrow-up-circle` | everywhere, with no font | `components/Icon/svgIcons.js` |
-| The "Volta Icons" font | 72 names (`check`, `plus`, `close`, ...) | only where that font is loaded; the library does not load it | `components/Icon/icons.js` |
-| SF Symbols | 88 names (`multiply`, `chevron.down`, `ellipsis`, ...) | only on Apple systems with the SF fonts | `unicodeIcons` in `icons.js` |
+`components/Icon/lucideIcons.js` maps about 60 names to Lucide icon nodes. The names are Lucide's own (`x`, `chevron-down`, `circle-check`, `trash`, `loader-circle`, ...), so its site can be used to find one; `close` and `spinner` are other names for `x` and `loader-circle`. The icons are imported one by one, so a bundle carries only these.
 
-A drawn icon is an `<i class="volta-icon icon icon-svg icon-<type>">` holding an `<svg>`: 1em square, stroked in `currentColor` (so it takes the text colour and size), round ends, hidden from assistive technology. Pass `aria-hidden="true"` on the `<i>` for a decorative one, as the components do. `size="small"` makes it 80%. The `spinner` turns, and holds still under `prefers-reduced-motion`.
+An app can draw any other Lucide icon by passing its node: `import { Rocket } from 'lucide'; <Icon type={Rocket} />`.
+
+The result is an `<i class="volta-icon icon icon-svg icon-<type>">` holding an `<svg>`: 1em square, stroked in `currentColor` at Lucide's 2px weight (so it takes the text colour and size), hidden from assistive technology. Pass `aria-hidden="true"` on the `<i>` for a decorative one, as the components do. `size="small"` makes it 80%. `fill` fills the shape in the text colour, for a solid outline such as `circle` (the `IndicatorDot`) or `star`. The spinner turns, and holds still under `prefers-reduced-motion`.
 
 An unknown `type` renders an empty `<i>` and logs a warning.
 
-## Adding a drawn icon
+## Where the components use them
 
-Add a list of path `d` strings to `svgIcons.js` on a 24 x 24 grid, drawn as strokes (no fills), and it works at once: `Icon` prefers an SVG whenever it has one for the type. `tests/Icon/Icon.test.jsx` checks every entry (viewBox, stroke, valid path data, not exposed to assistive technology).
+`CloseButton`, `Tag`, `TagInput`, `FilePicker` and `MultiSelect` (`x`); `Dropdown` and `MultiSelect` (`chevron-down`); `ActionMenu` (`ellipsis`); `NavBar` (`menu`, `x`); `IndicatorDot` (`circle`, filled); `Badge` and `Message` (`circle-check`, `circle-x`); `ToastMessage` (`info`, `circle-check`, `triangle-alert`, `circle-alert`); `FileUploader` (`circle-arrow-up`, `circle-x`); `ImagePicker` (`cloud-upload`, `spinner`, `trash`); `FileManager` (`circle-chevron-left`, `folder`, `file`); `FilePicker` (`file`, `image`, `video`, `volume-2`); `ImageCrop` (`image`, `fold-vertical`, `unfold-vertical`); `VideoPlayer` (`video-off`); `ClipboardHover` (`clipboard-list`); `Slider` (`minus`, `plus`); `Empty` takes any name.
 
-## Where the drawn icons are used
+The styleguide's Icons page shows every named icon, searchable by any of its names, with the code to use the chosen one.
 
-- `ImagePicker`: `cloud-upload` as the placeholder, `spinner` while a file is read, `trash` on the remove button.
-- `Message`: `check-circle` (success) and `times-circle` (error). `Message.typeDetails[type].icon` is the icon type.
-- `FileUploader`: `arrow-up-circle` to start an upload, `times-circle` to cancel one.
+## Adding an icon
 
-These three used Font Awesome classes (`fa fa-trash` and the like) that the host app had to load; with nothing to load them they showed nothing. They no longer depend on it, and a host that does load Font Awesome loses nothing. `tests/noFontAwesome.test.js` fails if a component goes back to `fa-` classes.
+Import it from `lucide` in `lucideIcons.js` and add it under its Lucide name (kebab-case). `tests/Icon/Icon.test.jsx` draws every entry.
 
 ## File sizes
 
-`FileUtil.size(bytes)` (`util/FileUtil.js`) writes a byte count in decimal units: `999 -> "999 B"`, `1500 -> "1.5 kB"`, `1234567 -> "1.23 MB"`, at most two decimals, `""` for anything that is not a number. It used to call an undefined `size` and throw; nothing called it. It does not use a library.
+`FileUtil.size(bytes)` (`util/FileUtil.js`) writes a byte count in decimal units: `999 -> "999 B"`, `1500 -> "1.5 kB"`, `1234567 -> "1.23 MB"`, at most two decimals, `""` for anything that is not a number.
 
 ## Tests
 
-`tests/Icon/Icon.test.jsx`, `tests/ImagePicker/ImagePickerIcons.test.jsx`, `tests/FileUploader/FileUploaderIcons.test.jsx`, `tests/Message/Message.test.jsx`, `tests/noFontAwesome.test.js`, `tests/util/FileUtil.test.js`.
+`tests/Icon/Icon.test.jsx`, the icon checks in the component tests (`Badge`, `CloseButton`, `IndicatorDot`, `Message`, `FileUploader`, `ImagePicker`, `VideoPlayer`, ...), the Icons page in `tests/styleguideSmoke.test.jsx`, `tests/noFontAwesome.test.js`, `tests/util/FileUtil.test.js`.
 
 ## Known limits
 
-- **Every other icon in the library needs a font the library does not ship.** All 11 types that components use (the close button's `multiply`, the dropdown's `chevron.down`, the action menu's `ellipsis`, and so on) are SF Symbols, so they draw nothing off Apple systems. Tracked in `docs/backlog/icons-show-only-where-sf-fonts-are-installed.md`.
-- The `Icon` styleguide grid of font icons is mostly blank for the same reason, and lists some names that are in no table.
-- The drawn icons are outlines; the Font Awesome ones they replace were solid, so `Message`'s and `ImagePicker`'s icons look lighter than before.
+- Lucide has no solid variants. The old filled marks (`Badge`'s check and cross, `FileManager`'s folder and file) are outlines now.
+- Names changed on 2026-12-10: the old SF-Symbols-style names (`xmark`, `chevron.down`, `checkmark.circle.fill`, ...) and the "Volta Icons" font names are gone, and an app that passes one gets an empty icon and a console warning.
 
 ## History
 
-- 2026-11-05 (branch `backlog/replace-font-awesome-icons-and-fix-file-size`, not merged or deployed): inline SVG icons added to `Icon`; `ImagePicker`, `Message` and `FileUploader` moved off Font Awesome; `FileUtil.size` fixed.
-- Checked: the six glyphs were drawn on a sheet and looked at (rendered with `sips`), and read as trash, ring, cloud with arrow, check in a circle, cross in a circle, and arrow in a circle.
-- Not verified: the icons in place inside `ImagePicker`, `Message` and `FileUploader` in a browser, light and dark, at desktop and mobile widths.
+- 2026-11-05: inline SVG icons added; `ImagePicker`, `Message` and `FileUploader` moved off Font Awesome; `FileUtil.size` fixed.
+- 2026-12-10: every icon now comes from Lucide. The icon-font glyph table, the SF Symbols characters and the `SF_Symbol`/`Volta Icons` font names were removed, along with the hand-drawn SVG set. Checked with the unit tests and in a browser (styleguide Icons page and the components that use icons, light and dark, desktop and 375px). Not deployed; volta is a library.

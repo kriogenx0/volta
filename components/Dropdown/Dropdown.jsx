@@ -111,7 +111,7 @@ const Dropdown = ({
     buttonComponent = (
       <Button aria-haspopup="true" aria-expanded={Boolean(isOpen)} {...otherProps} onClick={handleButtonClick}>
         <span className='dropdown-label'>{label}</span>
-        <Icon type="chevron.down" size="small" aria-hidden="true" />
+        <Icon type="chevron-down" size="small" aria-hidden="true" />
       </Button>
     );
   }

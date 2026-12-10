@@ -156,10 +156,10 @@ describe('Dialog', () => {
 });
 
 describe('Dialog close button icon', () => {
-  it('is the xmark icon', () => {
+  it('is the x icon', () => {
     render(<Dialog isOpen title="Title" handleClose={() => {}} handleSave={() => {}}>Body</Dialog>);
     const button = screen.getByRole('button', { name: 'Close' });
-    expect(button.querySelector('.volta-icon')).toHaveAttribute('data-type', 'xmark');
+    expect(button.querySelector('.volta-icon')).toHaveAttribute('data-type', 'x');
   });
 });
 

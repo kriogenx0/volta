@@ -24,9 +24,9 @@ describe('Badge', () => {
 
   describe('icon badges', () => {
     it.each([
-      ['check', 'checkmark.circle.fill'],
-      ['bluecheck', 'checkmark.circle.fill'],
-      ['x', 'xmark.circle.fill']
+      ['check', 'circle-check'],
+      ['bluecheck', 'circle-check'],
+      ['x', 'circle-x']
     ])('draws %s as the SVG %s, with its colour class and no inline colour', (variant, icon) => {
       const { container } = render(<Badge variant={variant} />);
       const el = container.querySelector('i');

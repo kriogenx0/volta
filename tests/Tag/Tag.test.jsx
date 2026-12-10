@@ -28,7 +28,7 @@ describe('Tag', () => {
     expect(container.firstChild).toHaveClass('deletable');
     const icon = container.querySelector('.volta-icon');
     expect(icon).toBeInTheDocument();
-    expect(icon).toHaveAttribute('data-type', 'xmark');
+    expect(icon).toHaveAttribute('data-type', 'x');
     expect(icon).toHaveAttribute('aria-hidden', 'true');
   });
 

@@ -134,14 +134,14 @@ export function initTheme(theme) {
 // SVG icons (no icon font to load), drawn in the colour of the control so they follow the theme
 export const MultiValueRemove = (props) => (
   <components.MultiValueRemove {...props}>
-    <Icon type="xmark" className="volta-multiselect-icon" aria-hidden="true" />
+    <Icon type="x" className="volta-multiselect-icon" aria-hidden="true" />
   </components.MultiValueRemove>
 )
 
 export const DropdownIndicator = (props) =>
   components.DropdownIndicator && (
     <components.DropdownIndicator {...props}>
-      <Icon type="chevron.down" className="volta-multiselect-icon volta-multiselect-icon--indicator" aria-hidden="true" />
+      <Icon type="chevron-down" className="volta-multiselect-icon volta-multiselect-icon--indicator" aria-hidden="true" />
     </components.DropdownIndicator>
   )
 

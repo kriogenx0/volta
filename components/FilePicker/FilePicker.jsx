@@ -24,11 +24,11 @@ const loadIcon = (file) => {
   if (!file || typeof file !== 'object') {
     return 'file';
   } else if (file.typeClass == 'audio') {
-    return 'volume-up';
+    return 'volume-2';
   } else if (file.typeClass == 'image') {
     return 'image';
   } else if (file.typeClass == 'video') {
-    return 'video-camera';
+    return 'video';
   } else {
     return 'file';
   }
@@ -139,7 +139,7 @@ const FilePicker = ({
             </div>
             <div className="file-name">{file.name}</div>
             <Button onClick={() => handleRemoveFile(file)}>
-              <Icon type="xmark" />
+              <Icon type="x" />
             </Button>
           </div>
         );

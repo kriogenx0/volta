@@ -58,7 +58,7 @@ const NavBar = ({
             aria-controls={menuId}
             onClick={() => setOpen((current) => !current)}
           >
-            <Icon type={open ? 'xmark' : 'line.3.horizontal'} aria-hidden="true" />
+            <Icon type={open ? 'x' : 'menu'} aria-hidden="true" />
           </button>
         )}
         {links ? (

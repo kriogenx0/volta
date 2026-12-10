@@ -20,9 +20,9 @@ const Badge = ({ variant, size, tone, children, ...otherProps }) => {
 
 // The colour of each is in Badge.scss, from the theme tokens (success, accent, danger).
 Badge.variants = {
-  check: { icon: 'checkmark.circle.fill' },
-  bluecheck: { icon: 'checkmark.circle.fill' },
-  x: { icon: 'xmark.circle.fill' }
+  check: { icon: 'circle-check' },
+  bluecheck: { icon: 'circle-check' },
+  x: { icon: 'circle-x' }
 };
 Badge.sizes = ['small', 'medium', 'large'];
 Badge.tones = TONES;

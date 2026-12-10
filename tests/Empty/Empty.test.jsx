@@ -19,9 +19,9 @@ describe('Empty', () => {
   });
 
   it('shows a big icon above the message, hidden from assistive technology', () => {
-    const { container } = render(<Empty icon="questionmark">Not found</Empty>);
+    const { container } = render(<Empty icon="circle-question-mark">Not found</Empty>);
     const icon = container.querySelector('.volta-empty-icon');
-    expect(icon).toHaveAttribute('data-type', 'questionmark');
+    expect(icon).toHaveAttribute('data-type', 'circle-question-mark');
     expect(icon).toHaveClass('icon-svg');
     expect(icon).toHaveAttribute('aria-hidden', 'true');
     expect(container.firstChild.firstChild).toBe(icon);
@@ -29,7 +29,7 @@ describe('Empty', () => {
   });
 
   it('shows a Loader instead of the message and icon while loading, with the message as its caption', () => {
-    const { container } = render(<Empty loading icon="questionmark">Loading projects</Empty>);
+    const { container } = render(<Empty loading icon="circle-question-mark">Loading projects</Empty>);
     expect(container.querySelector('.volta-loader')).toBeInTheDocument();
     expect(container.querySelector('.volta-loader .message')).toHaveTextContent('Loading projects');
     expect(container.querySelector('.volta-empty-icon')).toBeNull();

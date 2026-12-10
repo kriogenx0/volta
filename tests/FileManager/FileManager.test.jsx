@@ -30,7 +30,7 @@ describe('FileManager', () => {
     it('tells folders from files by their icon', () => {
       const { container } = render(<FileManager files={FILES} />);
       const icons = [...container.querySelectorAll('.file .volta-icon')].map((icon) => icon.getAttribute('data-type'));
-      expect(icons).toEqual(['folder.fill', 'folder.fill', 'doc.fill']);
+      expect(icons).toEqual(['folder', 'folder', 'file']);
     });
 
     it('hides the decorative icons from assistive technology', () => {

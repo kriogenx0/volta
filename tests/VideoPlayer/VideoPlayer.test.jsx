@@ -3,7 +3,7 @@ import { render, fireEvent, act } from '@testing-library/react';
 import VideoPlayer from '../../components/VideoPlayer/VideoPlayer';
 
 const videoOf = (container) => container.querySelector('video');
-const slashIcon = (container) => container.querySelector('[data-type="video.slash"]');
+const slashIcon = (container) => container.querySelector('[data-type="video-off"]');
 
 describe('VideoPlayer', () => {
   let warn;

@@ -293,12 +293,12 @@ const ImageCrop = ({ image, width = 300, height = 300, bleedWidth = 0, showScale
           <div className="icr_control_size">
             <Tooltip className="icr_control_size_button" title="Center image in the crop area." gravity="down">
               <button type="button" className="icr_control_size_action" aria-label="Center image in the crop area" onClick={centerImage}>
-                <Icon type="rectangle.compress.vertical" aria-hidden="true" />
+                <Icon type="fold-vertical" aria-hidden="true" />
               </button>
             </Tooltip>
             <Tooltip className="icr_control_size_button" title="Show uploaded image's original dimensions." gravity="down">
               <button type="button" className="icr_control_size_action" aria-label="Show original size" onClick={fullSize}>
-                <Icon type="rectangle.expand.vertical" aria-hidden="true" />
+                <Icon type="unfold-vertical" aria-hidden="true" />
               </button>
             </Tooltip>
           </div>
