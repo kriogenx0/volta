@@ -36,6 +36,8 @@ import { NativeSelect } from 'volta';
 | `onChange` | `function` | | The native change event: read `event.target.value`. |
 | `name` | `any` | | The native `name`, for forms. |
 | `label` | `string` | | Shows a `FieldLabel` above the select and links it with `htmlFor`. |
+| `hint` | `string` | | Help text under the select, linked with `aria-describedby` so a screen reader reads it with the select. |
+| `error` | `string` | | An error message under the select. Marks it `aria-invalid` and links the message with `aria-describedby`. |
 | `optional` | `bool` | `false` | With `label`, adds an "(optional)" marker. |
 | `fieldSize` | `'sm'` \| `'md'` | `'sm'` | Padding and font size. Both fill the width of the parent. |
 | `className` | `string` | | Added to the `<select>` itself, not the wrapper. |

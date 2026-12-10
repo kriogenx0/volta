@@ -24,6 +24,8 @@ import { CloseButton } from 'volta';
 | Prop | Type | Default | Notes |
 | --- | --- | --- | --- |
 | `aria-label` | `string` | `'Close'` | The accessible name. Say what it closes when more than one close button is on the page. |
+| `size` | `'md'` \| `'sm'` | `'md'` | `'sm'` is a smaller target for tight spots such as a tag or a toast. `CloseButton.sizes` lists them. |
+| `className` | `string` | | Added to the button's classes. |
 | `onClick` | `function` | | Called on click and on Enter or Space. |
 | `disabled` | `bool` | | Native `disabled`: not focusable, no clicks, dimmed. |
 

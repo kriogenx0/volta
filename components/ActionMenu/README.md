@@ -24,6 +24,7 @@ import { ActionMenu } from 'volta';
 
 | Prop | Type | Default | Notes |
 | --- | --- | --- | --- |
+| `aria-label` | `string` | `'Actions'` | The name of the icon-only trigger button. Say what the actions act on when more than one menu is on the page. |
 | `items` | `array` of `string` \| `{ label, action }` | none | A string is the label. In the object form `label` is a required string and `action` an optional function run when the item is chosen. |
 | `onSelect` | `function` | no-op | Called with `(item, index)`, the item exactly as it was passed in, before its `action` runs. |
 | `onToggle` | `function` | | Called with `true` when the menu opens and `false` when it closes. |
