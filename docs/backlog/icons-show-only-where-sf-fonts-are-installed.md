@@ -1,6 +1,7 @@
 ---
 priority: p2
 components: [Icon, CloseButton, Dropdown, ActionMenu, Tag, FilePicker, FileManager, ImageCrop, VideoPlayer, IndicatorDot, ClipboardHover]
+branch: backlog/icons-show-only-where-sf-fonts-are-installed
 ---
 
 # Icons show only where the SF fonts are installed
@@ -27,3 +28,11 @@ Either way, fix the `Icon` styleguide page: its grid lists names that are in no 
 - Every `<Icon type="...">` in `components/` has an SVG, or a font that is loaded; a test lists the types components use and fails for one with neither.
 - The `Icon` examples show only icons that exist.
 - Checked in a browser on a machine without SF Pro installed (or with the OS font disabled).
+
+## Unverified
+
+Built on this branch, taking the recommended option ("draw them", and always use the drawing, even on a Mac with the SF fonts, so the icons look the same everywhere): the 11 types in this task already had drawings on `main`, so the work was the rest. `file`, `video-camera` and `volume-up` (`FilePicker`) and `exclamationsolid` (`ToastMessage`) had none and now do; `tests/Icon/iconTypesInComponents.test.js` fails for any icon a component names that has no drawing; the Icon examples grid shows only drawn icons, and `size="large"` is gone from the sizes example. See `docs/features/icons.md`. The only open item is the browser check; delete this file once it passes.
+
+- **Not run:** the check on a machine without SF Pro (or with the OS font disabled). The dev server could not listen on a port and headless Chrome could not start in this environment.
+- **To verify:** `npm run dev`, open the styleguide, and look at the Icon page, then `FilePicker` (with an audio, image and video file), `ToastMessage` (all four variants), `CloseButton`, `Dropdown`, `ActionMenu`, `Tag`, `ImageCrop`, `VideoPlayer` (failed to load) and `ClipboardHover`, in light and dark and at 375px wide. Every icon should draw. Do it with the SF fonts unavailable (Windows, Linux or Android, or a Mac with the font disabled).
+- **Open decision, if you want it:** the drawn icons are not identical to the SF glyphs. If you would rather prefer the system glyph where it is installed, detect it with `document.fonts.check` and fall back to the drawing.

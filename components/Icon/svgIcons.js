@@ -81,6 +81,8 @@ const icons = {
   image: ['M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z', 'M8.5 8.5h.01', 'M3 16l5-5 4 4 3-3 6 6'],
   'list.clipboard': ['M9 3.5h6V7H9z', 'M15 5.5h2a2 2 0 0 1 2 2V19a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7.5a2 2 0 0 1 2-2h2', 'M8.5 12h7M8.5 16h7'],
   'list.bullet': ['M9 6h11M9 12h11M9 18h11', 'M4.5 6h.01M4.5 12h.01M4.5 18h.01'],
+  video: ['M3 7h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z', 'M16 10.5l5-3v9l-5-3'],
+  'speaker.wave.2': ['M4 9.5h3.5L12 5.5v13l-4.5-4H4z', 'M15.5 9a4 4 0 0 1 0 6', 'M18 6.5a8 8 0 0 1 0 11'],
   'video.slash': ['M3 7h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z', 'M16 10.5l5-3v9l-5-3', 'M3 3l18 18'],
   play: ['M8 5l11 7-11 7z'],
   'cloud-upload': ['M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9.5 4.25 4.25 0 0 1 17.5 18', 'M12 20v-8', 'M8.5 14.5L12 11l3.5 3.5'],
@@ -112,7 +114,11 @@ const aliases = {
   link: 'arrow.right',
   favorite: 'star',
   download: 'square.and.arrow.down',
-  settings: 'gear'
+  settings: 'gear',
+  file: 'doc',
+  'video-camera': 'video',
+  'volume-up': 'speaker.wave.2',
+  exclamationsolid: 'exclamationmark.circle.fill'
 };
 
 // Every name that draws as SVG, with the aliases sharing their drawing.

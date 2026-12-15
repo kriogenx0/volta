@@ -46,13 +46,11 @@ export default {
     {
       name: 'Icon sizes',
       code: `<Icon type="star" size="small" />
-<Icon type="star" />
-<Icon type="star" size="large" />`,
+<Icon type="star" />`,
       output: (
         <div className="example-row example-row--cozy">
           <Icon type="star" size="small" />
           <Icon type="star" />
-          <Icon type="star" size="large" />
         </div>
       )
     },

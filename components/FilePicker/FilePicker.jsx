@@ -20,18 +20,17 @@ const detectTypeClass = (type) => type.split('/')[0];
 
 const noop = () => {};
 
+// The icon for each kind of file (typeClass); anything else is a plain file
+const FILE_ICONS = {
+  audio: 'volume-up',
+  image: 'image',
+  video: 'video-camera',
+  file: 'file'
+};
+
 const loadIcon = (file) => {
-  if (!file || typeof file !== 'object') {
-    return 'file';
-  } else if (file.typeClass == 'audio') {
-    return 'volume-up';
-  } else if (file.typeClass == 'image') {
-    return 'image';
-  } else if (file.typeClass == 'video') {
-    return 'video-camera';
-  } else {
-    return 'file';
-  }
+  if (!file || typeof file !== 'object') return FILE_ICONS.file;
+  return Object.hasOwn(FILE_ICONS, file.typeClass) ? FILE_ICONS[file.typeClass] : FILE_ICONS.file;
 };
 
 const buildDefaultFiles = (value) => {
