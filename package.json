@@ -5,7 +5,13 @@
   "description": "React UI Library",
   "main": "components/compiled/components.js",
   "exports": {
-    ".": "./components/compiled/components.js"
+    ".": "./components/compiled/components.js",
+    "./components/*": "./components/*.jsx",
+    "./util/*": "./util/*.js",
+    "./styles/*": "./styles/*",
+    "./styles.scss": "./styles.scss",
+    "./mixins.scss": "./mixins.scss",
+    "./package.json": "./package.json"
   },
   "files": [
     "components",

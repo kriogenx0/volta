@@ -35,6 +35,10 @@ component, and only its code and styles, instead of the whole bundle:
 import ColorPicker from 'volta/components/ColorPicker/ColorPicker';
 ```
 
+The package's `exports` open `volta/components/*` (the `.jsx` file, no extension
+needed), `volta/util/*`, `volta/styles/*`, `volta/styles.scss` and
+`volta/mixins.scss`; the bare `volta` is the compiled bundle.
+
 The app's bundler then compiles it: Babel with the React preset on
 `node_modules/volta`, and Sass on its `.scss` files. Each component's styles
 define the `--v-*` tokens on `:root`; an app with its own theme can set them
