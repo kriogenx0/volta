@@ -45,7 +45,7 @@ Spacing, radius, shadow and layer values are tokens too, declared in `styles/_co
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `--v-space-1` to `--v-space-6` | 4, 8, 12, 16, 24, 32 px | every margin, padding and gap |
+| `--v-space-1` to `--v-space-6` | 4, 8, 12, 16, 24, 32 px | every margin, padding and gap; which step goes where is in the [spacing rules](../project/design-system.md#spacing-rules) |
 | `--v-radius-sm`, `-md`, `-lg`, `-pill` | 2, 4, 10 px, 999 px | tiny things, controls, big surfaces, toggles and badges (a true circle stays `50%`); the shape changes these (see Shape) |
 | `--v-shadow-sm`, `-md`, `-lg` | `0 1px 3px`, `0 4px 16px`, `0 8px 24px` in black at 20, 16, 14% | controls, popovers, modals; heavier in dark mode (60, 55, 50%) |
 | `--v-z-nav`, `-modal`, `-popover` | 100, 1000, 1100 | the page bar, modals, and popovers (above modals, so one inside a modal shows) |

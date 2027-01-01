@@ -19,7 +19,7 @@ Rules for any AI agent (or human) writing UI with Volta. Read `tokens.json` for 
 10. **New component checklist:** `components/<Name>/<Name>.jsx`, `<Name>.scss`, `index.js`, PropTypes, an `<Name>-examples.jsx` for the styleguide, export in `components/index.js`, a test if it has logic.
 
 11. **Hover everything interactive** with a subtle change (a step of `surface-muted`, `border-strong` or `accent-hover`), and keep animations to the global speed.
-12. **Document spacing.** Every margin and padding uses a `space-*` token; new values require adding a token first.
+12. **Document spacing.** Every margin, padding and gap uses a `space-*` token; new values require adding a token first. Which step goes where: [Spacing rules](#spacing-rules).
 
 13. **Theme in one place.** A single theme file colours the whole UI and every component has light and dark. Typography lives in one file (`styles/type.scss`).
 14. **Prefer native elements** (`button`, `input`, `select`, checkbox, radio, popover) under the styling, kept functional but restyled. Every component is accessible: roles, labels, keyboard, focus.
@@ -58,6 +58,28 @@ Rules for any AI agent (or human) writing UI with Volta. Read `tokens.json` for 
 - Radius: 4px by default; 2 for tiny; 10 for overlays; pill for toggles/avatars.
 - Type: 14px body, 12px small, 21px section, 32px page title. Weights 400 / 500 only; 600 for primary button labels.
 - Breakpoint: 640px (`@include mobile`).
+
+### Spacing rules
+
+| Token | Size | Use it for |
+| --- | --- | --- |
+| `--v-space-1` | 4px | Parts of one thing: a label and its control, a control and its hint or error, a heading and its subtitle |
+| `--v-space-2` | 8px | Things used together: an icon and its text, buttons in a row; top and bottom padding in controls and list rows |
+| `--v-space-3` | 12px | Left and right padding in controls and list rows; the least space between content and the screen edge |
+| `--v-space-4` | 16px | Separate items: fields in a form, cards in a grid; padding in cards and panels; page edges on a phone |
+| `--v-space-5` | 24px | Groups of items; padding in modals and drawers |
+| `--v-space-6` | 32px | Sections of a page; page edges on a desktop |
+
+1. **Closer means related.** The space inside a group is always smaller than the space around it. Between two steps, take the smaller one inside a component and the larger one on a page.
+2. **The parent owns the space between its children.** Use `gap` on a flex or grid parent rather than a margin on each child. A new component has no margin on its root element; whatever places it decides the space around it.
+3. **Nothing between the steps.** No 5, 7, 10, 15 or 20px, no `rem` or `em`, and no `calc()` to reach an in-between value. The exceptions are `0`, `auto`, a 1 or 2px nudge for a border or optical alignment, and an offset worked out from another element's size (say which in a comment).
+4. **Top and bottom match, and so do left and right**, unless an icon or a remove button sits on one side.
+5. **On a phone, tighten the page, not the controls.** At the `mobile` breakpoint, page edges and section gaps drop a step or two (32 to 16). Control padding stays, content keeps at least 12px from the screen edge, and touch targets stay at least 44px.
+6. **Space before lines.** Separate groups with a larger step first; add a divider or a box only if that isn't clear enough.
+7. **A state never changes spacing.** Hover, focus, selected and error keep the same padding and margin, so nothing moves.
+8. **Skip the `.m*` and `.p*` classes in new code.** They are 5, 10, 20 and 40px, which are off the scale.
+
+Older components still break these rules; [snap-spacing-to-scale.md](../backlog/snap-spacing-to-scale.md) tracks moving them over. Fix the spacing of a component when you are already changing it, and check how it looks, since its size will shift.
 
 ## 5. Cleanup backlog (do when touching these files)
 

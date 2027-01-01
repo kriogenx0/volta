@@ -1,4 +1,5 @@
 import Code from '../../../components/Code';
+import { spacingSteps } from './spacing';
 
 import './Layout-examples.scss';
 
@@ -30,7 +31,26 @@ const Layout = () => (
 
     <div className="panel">
       <h3>Spacing</h3>
-      <p>Use <code>.m-y</code> for vertical margin, <code>.p-y</code> for vertical padding. Volta uses a base spacing unit of 8px.</p>
+      <p>Every margin, padding and gap uses one of six steps. Closer means related: the space inside a group is smaller than the space around it.</p>
+      <table className="layout-table">
+        <thead>
+          <tr>
+            <th>Token</th>
+            <th>Size</th>
+            <th>Use it for</th>
+          </tr>
+        </thead>
+        <tbody>
+          {spacingSteps.map(({ token, px, use }) => (
+            <tr key={token}>
+              <td><code>{token}</code></td>
+              <td>{px}px</td>
+              <td>{use}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <Code language="scss">{`.toolbar { display: flex; gap: var(--v-space-2); padding: var(--v-space-2) var(--v-space-3); }`}</Code>
     </div>
 
     <div className="panel">
