@@ -16,6 +16,10 @@
     border-collapse: collapse;
     font-size: 13px;
 
+    &:not(:last-child) { margin-bottom: var(--v-space-4); }
+
+    td:first-child { white-space: nowrap; }
+
     th,
     td { padding: 10px 12px; text-align: left; }
 
