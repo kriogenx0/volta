@@ -2,14 +2,14 @@
 
 .v-dropdown_list_item {
   @include no_select;
-  padding: 5px 10px;
+  padding: var(--v-space-2) var(--v-space-3);
   text-align: left;
 
   &.dropdown_list_item-has_action {
     cursor: pointer;
 
     &:hover {
-      background-color: rgba(0,0,0,0.05);
+      background-color: var(--v-color-base-more-subtle);
     }
   }
 
