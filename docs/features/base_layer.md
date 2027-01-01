@@ -62,7 +62,7 @@ The rules for an app's layer:
 
 ## When something belongs in Volta instead
 
-Move a token or component into Volta only when it is generic: more than one app would want it, and it doesn't name anything from one app's domain. "Info" or a fourth status colour might qualify; "blocked task" does not. Add it in Volta the usual way (a token in `styles/_colors.scss`, a component with its examples and tests), release a new tag, and then have the app switch from its own token to Volta's.
+Move a token or component into Volta only when it is generic: more than one app would want it, it holds no application or business logic or data, and it doesn't name anything from one app's domain. "Info" or a fourth status colour might qualify; "blocked task" does not. Shared UI components that pass this test are encouraged: when one looks reused, ask Alex whether to add it to Volta (see What belongs in Volta in [design-system.md](../project/design-system.md)). Once Alex agrees, add it in Volta the usual way (a token in `styles/_colors.scss`, a component with its examples and tests), release a new tag, and then have the app switch from its own token to Volta's.
 
 ## Upgrading
 

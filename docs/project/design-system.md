@@ -5,6 +5,14 @@ UI work in this repo follows the Volta design system. Tokens: `styles/_colors.sc
 
 Rules for any AI agent (or human) writing UI with Volta. Read `tokens.json` for values; never guess them. Where a rule and the existing code disagree, the rule wins and the code is the thing to fix.
 
+## What belongs in Volta
+
+- **No application or business logic.** Volta never holds an app's logic, data or domain: no business rules, workflows, app API calls, real records, or names and copy from one app. Props, examples and tests use generic placeholder content.
+- **Shared UI components are welcome.** Moving a reusable component here is encouraged, as long as it carries none of the above. Strip it first: data comes in through props, actions go out through callbacks, and the business part stays in the app.
+- **Ask Alex before adding one.** When a component looks reused, in several apps or several places in one, ask Alex whether to add it to Volta. Don't move it unasked, and don't leave the duplicate unmentioned.
+
+How an app layers on Volta: [base_layer.md](../features/base_layer.md).
+
 ## 1. Always
 
 1. **Use tokens, never literals.** Every colour, space, radius, shadow and z-index comes from `tokens.json`. In SCSS use the `--v-*` custom properties (table in README). No hex, `rgb()`, `#f00`, `#ccc`, `#fff`.
