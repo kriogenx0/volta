@@ -183,3 +183,10 @@ describe('DropdownList optionStyle', () => {
     expect(screen.getByRole('option', { name: 'Arial' })).toHaveStyle({ fontFamily: 'Arial' });
   });
 });
+
+describe('DropdownList className', () => {
+  it('adds the classes to the root after its own', () => {
+    const { container } = render(<DropdownList options={OPTIONS} className="app-picker" />);
+    expect(container.firstChild).toHaveClass('volta-dropdown', 'volta-dropdown_list', 'app-picker');
+  });
+});

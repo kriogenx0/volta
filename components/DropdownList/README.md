@@ -38,6 +38,7 @@ const sorts = [
 | `onSelect` | `function` | | Called with `(option, index)` when an option is chosen. If the option has an `action`, that is called too. |
 | `onToggle` | `function` | | Called with `true` or `false` each time the list opens or closes. |
 | `open` | `bool` | | Leave it out and the list opens and closes itself. Pass a bool and you control it from `onToggle`. |
+| `className` | `string` | | More classes on the root element, after `volta-dropdown volta-dropdown_list`. |
 | `buttonComponent` | `element` | | Your own trigger, instead of the default `Button` (passed to `Dropdown`). |
 | `items` | `{ label, value, action }[]` | | Legacy name for `options`. It logs a console warning; use `options`. |
 

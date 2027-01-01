@@ -17,7 +17,8 @@ const DropdownList = ({
     setPlaceholder = true,
     buttonComponent,
     open,
-    optionStyle
+    optionStyle,
+    className
   }) => {
 
   // Automanage open state unless the parent controls it with `open`
@@ -95,7 +96,7 @@ const DropdownList = ({
 
   return (
     <Dropdown
-      className='volta-dropdown_list'
+      className={`volta-dropdown_list${className ? ` ${className}` : ''}`}
       label={dropdownLabel}
       open={isOpen}
       onClick={handleButtonClick}
@@ -118,6 +119,8 @@ const optionShape = PropTypes.shape({
 
 DropdownList.propTypes = {
   buttonComponent: PropTypes.element,
+  // More classes on the root, after volta-dropdown and volta-dropdown_list
+  className: PropTypes.string,
   items: PropTypes.arrayOf(optionShape), // deprecated, use options
   onSelect: PropTypes.func,
   onToggle: PropTypes.func,
