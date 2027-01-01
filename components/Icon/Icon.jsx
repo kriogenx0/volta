@@ -1,14 +1,32 @@
 import { createElement } from 'react';
 import PropTypes from 'prop-types';
 
+import deprecatedNames, { filledNames } from './deprecatedNames';
 import lucideIcons from './lucideIcons';
 import './Icon.scss';
 
+// Each deprecated name warns once, saying what to use instead. Not gated on NODE_ENV,
+// for the reason in Button.jsx.
+const warned = new Set();
+
+const currentName = (type) => {
+  if (!Object.hasOwn(deprecatedNames, type)) return type;
+  const name = deprecatedNames[type];
+  if (!warned.has(type)) {
+    warned.add(type);
+    const fill = filledNames.includes(type) ? ' with fill' : '';
+    console.warn(`Icon: type="${type}" is deprecated and will be removed in the next major version of Volta; use type="${name}"${fill}.`);
+  }
+  return name;
+};
+
 // An icon drawn as inline SVG from Lucide, so it needs no font. `type` is a name from
 // lucideIcons.js, or any Lucide icon node imported from 'lucide'.
-const Icon = ({ type, className, size, fill = false, ...otherProps }) => {
+// The names from before Lucide (deprecatedNames.js) still work, with a warning.
+const Icon = ({ type, className, size, fill: fillProp, ...otherProps }) => {
   const named = typeof type === 'string';
-  const node = named ? lucideIcons[type] : type;
+  const node = named ? lucideIcons[currentName(type)] : type;
+  const fill = fillProp ?? (named && filledNames.includes(type));
 
   if (!Array.isArray(node)) console.warn('Icon type not recognized. type: ' + type);
 
@@ -31,12 +49,17 @@ const Icon = ({ type, className, size, fill = false, ...otherProps }) => {
   );
 };
 
+// Forget which deprecations have been reported, so each warns again (for tests).
+Icon.resetDeprecationWarnings = () => warned.clear();
+
 Icon.sizes = ['small'];
 
 Icon.propTypes = {
   className: PropTypes.string,
   type: PropTypes.oneOfType([
     PropTypes.oneOf(Object.keys(lucideIcons)),
+    // Deprecated: use the Lucide name
+    PropTypes.oneOf(Object.keys(deprecatedNames)),
     PropTypes.array
   ]).isRequired,
   size: PropTypes.oneOf(Icon.sizes),
