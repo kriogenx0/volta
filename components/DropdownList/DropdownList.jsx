@@ -16,7 +16,8 @@ const DropdownList = ({
     selectedOption,
     setPlaceholder = true,
     buttonComponent,
-    open
+    open,
+    optionStyle
   }) => {
 
   // Automanage open state unless the parent controls it with `open`
@@ -73,6 +74,7 @@ const DropdownList = ({
       onSelect={ handleOptionSelect.bind(null, option, index) }
       isActive={selectedOption === option}
       label={option.label}
+      style={optionStyle && optionStyle(option)}
     />
   ));
 
@@ -123,6 +125,8 @@ DropdownList.propTypes = {
   // change); when it is left out the list opens and closes itself.
   open: PropTypes.bool,
   options: PropTypes.arrayOf(optionShape),
+  // (option) => inline style for that option, such as a font name in its own font
+  optionStyle: PropTypes.func,
   placeholder: PropTypes.string,
   selectedOption: optionShape,
   setPlaceholder: PropTypes.bool

@@ -7,7 +7,8 @@ const DropdownListItem = ({
     onSelect,
     label,
     disabled = false,
-    role = 'menuitem'
+    role = 'menuitem',
+    style
 }) => {
     const actionable = Boolean(onSelect) && !disabled;
 
@@ -31,6 +32,7 @@ const DropdownListItem = ({
     return (
         <div
             className={className}
+            style={style}
             role={role}
             tabIndex={actionable ? 0 : undefined}
             aria-selected={role === 'option' ? isActive : undefined}
@@ -51,7 +53,9 @@ DropdownListItem.propTypes = {
         PropTypes.number
     ]),
     onSelect: PropTypes.func,
-    role: PropTypes.oneOf(['menuitem', 'option'])
+    role: PropTypes.oneOf(['menuitem', 'option']),
+    // Inline style for this item alone, such as showing a font name in its own font
+    style: PropTypes.object
 };
 
 export default DropdownListItem;

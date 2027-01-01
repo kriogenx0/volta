@@ -174,3 +174,12 @@ describe('DropdownList', () => {
     });
   });
 });
+
+describe('DropdownList optionStyle', () => {
+  it('styles each option row with what optionStyle returns', () => {
+    const options = [{ label: 'Georgia', value: 'Georgia' }, { label: 'Arial', value: 'Arial' }];
+    render(<DropdownList open options={options} optionStyle={(option) => ({ fontFamily: option.value })} />);
+    expect(screen.getByRole('option', { name: 'Georgia' })).toHaveStyle({ fontFamily: 'Georgia' });
+    expect(screen.getByRole('option', { name: 'Arial' })).toHaveStyle({ fontFamily: 'Arial' });
+  });
+});

@@ -32,6 +32,7 @@ const sorts = [
 | --- | --- | --- | --- |
 | `options` | `{ label, value, action }[]` | | The choices. With none, the list shows a disabled "No options available." row. |
 | `selectedOption` | `{ label, value, action }` | | Must be one of the objects in `options` (matched with `===`). It is highlighted and, with `setPlaceholder`, its label is shown on the button. The list does not remember the choice; you keep it in state. |
+| `optionStyle` | `function` | | Called with each option; returns an inline style for its row, such as showing a font name in that font. |
 | `placeholder` | `string` | `'Select an option'` | The button text while nothing is selected. |
 | `setPlaceholder` | `bool` | `true` | When `false` the button keeps showing `placeholder` even after a choice. |
 | `onSelect` | `function` | | Called with `(option, index)` when an option is chosen. If the option has an `action`, that is called too. |
