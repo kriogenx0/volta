@@ -26,8 +26,10 @@ import { Checkbox } from 'volta';
 | --- | --- | --- | --- |
 | `label` | `string` | | The text beside the box. It is also the `title` (tooltip) of the whole control. |
 | `disabled` | `bool` | | Native `disabled`: not focusable, no changes. The control is dimmed and shows a not-allowed cursor. |
+| `bare` | `bool` | `false` | Only the box, with no label of its own, for a `<label>` the app writes around it (`<label><Checkbox bare /> Send me updates</label>`). |
+| `className` | `string` | | Only with `bare`: extra classes on the box. |
 
-Every other prop goes to the `<input type="checkbox">`: `checked` with `onChange` (controlled) or `defaultChecked` (uncontrolled), `name`, `value`, `id`, `required`, `aria-*`. There is no `className` prop.
+Every other prop goes to the `<input type="checkbox">`: `checked` with `onChange` (controlled) or `defaultChecked` (uncontrolled), `name`, `value`, `id`, `required`, `aria-*`. A ref reaches the `<input>`.
 
 ## Look
 

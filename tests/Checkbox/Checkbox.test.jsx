@@ -75,3 +75,18 @@ describe('Checkbox label colour', () => {
     expect(scss).toMatch(/span \{\s*color:\s*\$color_inactive;/);
   });
 });
+
+describe('Checkbox bare', () => {
+  it('draws only the box, named by the label the app writes around it', () => {
+    const { container } = render(<label><Checkbox bare className="extra" /> Send me updates</label>);
+    const box = screen.getByRole('checkbox', { name: 'Send me updates' });
+    expect(box).toHaveClass('volta-checkbox_box', 'extra');
+    expect(container.querySelectorAll('label')).toHaveLength(1);
+  });
+
+  it('passes a ref to the input', () => {
+    const ref = { current: null };
+    render(<Checkbox bare ref={ref} aria-label="Pick" />);
+    expect(ref.current).toBe(screen.getByRole('checkbox'));
+  });
+});

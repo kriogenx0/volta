@@ -26,6 +26,8 @@ import { Radio } from 'volta';
 | --- | --- | --- | --- |
 | `title` | `string` | | The label text beside the radio. It is also set as the label's `title` (a tooltip). |
 | `disabled` | `bool` | | Native `disabled`: not focusable, dimmed, no hover. |
+| `bare` | `bool` | `false` | Only the button, with no label of its own, for a `<label>` the app writes around it (`<label><Radio bare name="size" /> Large</label>`). |
+| `className` | `string` | | Only with `bare`: extra classes on the button. |
 
 Every other prop goes to the native `<input type="radio">`: `name`, `value`, `checked` or `defaultChecked`, `onChange`, `id`, `aria-*`, `className` (the input's, not the label's). It is controlled when you give `checked` and `onChange`, and uncontrolled with `defaultChecked`. The whole `<label>` is the click target.
 

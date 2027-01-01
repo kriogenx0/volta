@@ -1,5 +1,53 @@
 @use "../../mixins" as *;
 
+// The box itself, shared by the labelled control and the bare one.
+@mixin box {
+  appearance: none;
+  background: $color_base;
+  border: 1.5px solid $color_base_less_subtle;
+  border-radius: var(--v-radius-md);
+  box-sizing: border-box;
+  display: inline-grid;
+  flex: 0 0 auto;
+  height: 18px;
+  margin: 0;
+  place-content: center;
+  transition:
+    background-color $anim-speed-normal,
+    border-color $anim-speed-normal,
+    box-shadow $anim-speed-normal,
+    transform $anim-speed-normal;
+  width: 18px;
+
+  &::before {
+    border: solid $color_white;
+    border-width: 0 2px 2px 0;
+    content: '';
+    height: 8px;
+    margin-top: -2px;
+    opacity: 0;
+    transform: rotate(45deg) scale(.5);
+    transition: opacity $anim-speed-normal, transform $anim-slight-bounce $anim-speed-normal;
+    width: 4px;
+  }
+
+  &:checked {
+    background: $color_active;
+    border-color: $color_active;
+
+    &::before {
+      opacity: 1;
+      transform: rotate(45deg) scale(1);
+    }
+  }
+
+  &:focus-visible {
+    box-shadow: 0 0 0 3px $color_active_subtle;
+    outline: 2px solid $color_active;
+    outline-offset: 2px;
+  }
+}
+
 .volta-checkbox {
   @include no_select;
 
@@ -13,50 +61,7 @@
   @include choice-surface;
 
   input {
-    appearance: none;
-    background: $color_base;
-    border: 1.5px solid $color_base_less_subtle;
-    border-radius: var(--v-radius-md);
-    box-sizing: border-box;
-    display: inline-grid;
-    flex: 0 0 auto;
-    height: 18px;
-    margin: 0;
-    place-content: center;
-    transition:
-      background-color $anim-speed-normal,
-      border-color $anim-speed-normal,
-      box-shadow $anim-speed-normal,
-      transform $anim-speed-normal;
-    width: 18px;
-
-    &::before {
-      border: solid $color_white;
-      border-width: 0 2px 2px 0;
-      content: '';
-      height: 8px;
-      margin-top: -2px;
-      opacity: 0;
-      transform: rotate(45deg) scale(.5);
-      transition: opacity $anim-speed-normal, transform $anim-slight-bounce $anim-speed-normal;
-      width: 4px;
-    }
-
-    &:checked {
-      background: $color_active;
-      border-color: $color_active;
-
-      &::before {
-        opacity: 1;
-        transform: rotate(45deg) scale(1);
-      }
-    }
-
-    &:focus-visible {
-      box-shadow: 0 0 0 3px $color_active_subtle;
-      outline: 2px solid $color_active;
-      outline-offset: 2px;
-    }
+    @include box;
   }
 
   span {
@@ -95,5 +100,32 @@
     span {
       color: $color_inactive;
     }
+  }
+}
+
+// `bare`: only the box, inside a label the app writes.
+.volta-checkbox_box {
+  @include box;
+
+  cursor: pointer;
+  vertical-align: middle;
+
+  &:hover:not(:disabled) {
+    border-color: $color_active;
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(.92);
+  }
+
+  &:disabled {
+    background: $color_base_more_subtle;
+    border-color: $color_inactive;
+    cursor: not-allowed;
+    opacity: .55;
+  }
+
+  &:disabled:checked {
+    background: $color_inactive;
   }
 }

@@ -16,3 +16,11 @@ describe('Radio', () => {
     expect(radio).toHaveAttribute('type', 'radio');
   });
 });
+
+describe('Radio bare', () => {
+  it('draws only the button, named by the label the app writes around it', () => {
+    const { container } = render(<label><Radio bare name="size" value="l" /> Large</label>);
+    expect(screen.getByRole('radio', { name: 'Large' })).toHaveClass('volta-radio_button');
+    expect(container.querySelectorAll('label')).toHaveLength(1);
+  });
+});
