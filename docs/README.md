@@ -22,7 +22,24 @@ GitHub, pinned to the tag:
 npm runs Volta's `prepare` script (`vite build`) when it installs from Git, so
 the package arrives with `components/compiled/` already built; nothing else
 needs to run. The host app provides `react`, `react-dom` and
-`react-router-dom`. Releases are listed under [Releases](#releases).
+`react-router-dom` (peer dependencies, so the app's own copies are used;
+React 18.3 or 19, and React Router only for the routed components).
+Releases are listed under [Releases](#releases).
+
+### One component at a time
+
+The package also ships the component sources, so an app can take a single
+component, and only its code and styles, instead of the whole bundle:
+
+```js
+import ColorPicker from 'volta/components/ColorPicker/ColorPicker';
+```
+
+The app's bundler then compiles it: Babel with the React preset on
+`node_modules/volta`, and Sass on its `.scss` files. Each component's styles
+define the `--v-*` tokens on `:root`; an app with its own theme can set them
+on a component's root (`.volta-*`) to make it match. Iron Young takes Volta
+this way, one control at a time.
 
 For local development, point at a checkout or link it instead:
 
