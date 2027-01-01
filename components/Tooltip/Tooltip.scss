@@ -9,6 +9,9 @@ $zindex: 1000;
 
 .volta-tooltip {
   position: absolute;
+  // As wide as the text needs, up to the limit: without this an absolute box
+  // next to a small trigger shrinks to a few words a line
+  width: max-content;
   max-width: 200px;
   background: legacy-color('dark-gray');
   line-height: 1.2;
