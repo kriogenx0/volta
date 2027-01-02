@@ -12,3 +12,43 @@
     padding: 12px;
   }
 }
+
+// The × that clears the date sits inside the right edge of the box
+.volta-date_picker .date_picker-field
+{
+  position: relative;
+  display: block;
+
+  input
+  {
+    padding-right: 36px;
+  }
+
+  .date_picker-clear
+  {
+    position: absolute;
+    top: 50%;
+    right: var(--v-space-1);
+    transform: translateY(-50%);
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--v-radius-sm);
+    background: transparent;
+    color: var(--v-color-trim-less-subtle);
+    cursor: pointer;
+    font: inherit;
+    font-size: 18px;
+    line-height: 1;
+    transition: background-color var(--v-anim-speed) var(--v-anim-ease);
+
+    &:hover { background: var(--v-color-base-more-subtle); }
+  }
+}
+
+.volta-date_picker--typeable.volta-dropdown > .volta-textbox input,
+.volta-date_picker--typeable .date_picker-field input
+{
+  cursor: text;
+}

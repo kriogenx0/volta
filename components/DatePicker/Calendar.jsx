@@ -22,7 +22,10 @@ const sameDay = (a, b) => Boolean(a && b)
 // day (no day is highlighted without one); minDate and maxDate, whole days
 // inclusive, grey out the days outside them. Choosing a day calls
 // onDateSelect with a Date for it.
-const Calendar = ({ date, minDate, maxDate, onDateSelect }) => {
+// The arrow keys, Home, End, Page Up and Page Down move between days (into the next or
+// previous month when they run off the one shown); one day at a time takes Tab focus.
+// With showToday a "Today" button under the grid chooses today.
+const Calendar = ({ date, minDate, maxDate, onDateSelect, showToday = false }) => {
   const [dater, setDater] = useState(() => new Dater(isDate(date) ? date : null));
   const [selected, setSelected] = useState(() => (isDate(date) ? new Date(date.getTime()) : null));
 
@@ -37,6 +40,21 @@ const Calendar = ({ date, minDate, maxDate, onDateSelect }) => {
     setDater(new Dater(startTime));
     setSelected(startTime === null ? null : new Date(startTime));
   }, [startTime]);
+
+  // The day that takes Tab focus (and the one the arrow keys move from): the chosen day
+  // when it is in the month shown, otherwise the 1st. moveFocus asks for it to be focused
+  // once the month it is in has rendered.
+  const [focusDay, setFocusDay] = useState(null);
+  const moveFocus = useRef(false);
+  const gridRef = useRef(null);
+  const shownMonth = (day) => Boolean(day) && day.getFullYear() === dater.year() && day.getMonth() === dater.month() - 1;
+  const tabDay = shownMonth(focusDay) ? focusDay.getDate() : (shownMonth(selected) ? selected.getDate() : 1);
+
+  useEffect(() => {
+    if (!moveFocus.current || !gridRef.current) return;
+    moveFocus.current = false;
+    gridRef.current.querySelector(`[data-day="${tabDay}"]`)?.focus();
+  });
 
   const isOutOfRange = (candidate) => Boolean(
     (isDate(minDate) && candidate < startOfDay(minDate)) || (isDate(maxDate) && candidate > endOfDay(maxDate))
@@ -68,6 +86,41 @@ const Calendar = ({ date, minDate, maxDate, onDateSelect }) => {
     if (onDateSelect) {
       onDateSelect(selectedDate);
     }
+  };
+
+  const handleKeyDown = (event) => {
+    const from = new Date(dater.year(), dater.month() - 1, tabDay);
+    const addDays = (n) => new Date(from.getFullYear(), from.getMonth(), from.getDate() + n);
+    const addMonths = (n) => {
+      const lastDay = new Date(from.getFullYear(), from.getMonth() + n + 1, 0).getDate();
+      return new Date(from.getFullYear(), from.getMonth() + n, Math.min(from.getDate(), lastDay));
+    };
+    const moves = {
+      ArrowLeft: () => addDays(-1),
+      ArrowRight: () => addDays(1),
+      ArrowUp: () => addDays(-7),
+      ArrowDown: () => addDays(7),
+      Home: () => addDays(-from.getDay()),
+      End: () => addDays(6 - from.getDay()),
+      PageUp: () => addMonths(-1),
+      PageDown: () => addMonths(1)
+    };
+    if (!moves[event.key]) return;
+
+    event.preventDefault();
+    const target = moves[event.key]();
+    if (isOutOfRange(target)) return;
+    moveFocus.current = true;
+    setFocusDay(target);
+    if (!shownMonth(target)) setDater(new Dater(new Date(target.getFullYear(), target.getMonth(), 1)));
+  };
+
+  const today = startOfDay(new Date());
+  const selectToday = () => {
+    if (isOutOfRange(today)) return;
+    setDater(new Dater(today));
+    setSelected(today);
+    if (onDateSelect) onDateSelect(new Date(today.getTime()));
   };
 
   const renderCalendarMonth = () => {
@@ -106,6 +159,8 @@ const Calendar = ({ date, minDate, maxDate, onDateSelect }) => {
           aria-label={day.label}
           aria-pressed={day.current}
           disabled={day.disabled}
+          data-day={day.value}
+          tabIndex={day.value === tabDay ? 0 : -1}
           onClick={() => selectDay(day.value)}
         >
           {day.value}
@@ -136,8 +191,15 @@ const Calendar = ({ date, minDate, maxDate, onDateSelect }) => {
           />
         </span>
       </div>
-      {renderCalendarMonth()}
+      <div className='calendar-grid' ref={gridRef} onKeyDown={handleKeyDown}>
+        {renderCalendarMonth()}
+      </div>
       <div className='clear' />
+      {showToday && (
+        <div className='calendar-footer'>
+          <Button variant='link' size='small' disabled={isOutOfRange(today)} onClick={selectToday}>Today</Button>
+        </div>
+      )}
     </div>
   );
 };
@@ -147,6 +209,8 @@ Calendar.propTypes = {
   minDate: PropTypes.instanceOf(Date),
   maxDate: PropTypes.instanceOf(Date),
   onDateSelect: PropTypes.func,
+  // A "Today" button under the grid that chooses today
+  showToday: PropTypes.bool,
 };
 
 export default Calendar;

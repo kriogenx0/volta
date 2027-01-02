@@ -165,3 +165,122 @@ describe('DatePicker', () => {
     });
   });
 });
+
+describe('DatePicker typeable', () => {
+  const type = (text) => {
+    fireEvent.focus(field());
+    fireEvent.change(field(), { target: { value: text } });
+  };
+
+  it('is a plain text field', () => {
+    render(<DatePicker typeable />);
+    expect(field()).not.toHaveAttribute('readonly');
+  });
+
+  it.each([['9/25/2026'], ['09-25-26'], ['2026-09-25'], ['Sep 25, 2026']])('reads %s on Enter', (text) => {
+    const onChange = jest.fn();
+    render(<DatePicker typeable onChange={onChange} />);
+    type(text);
+    fireEvent.keyDown(field(), { key: 'Enter' });
+    expect(onChange).toHaveBeenCalledWith(new Date(2026, 8, 25));
+    expect(field()).toHaveValue('Sep 25, 2026');
+  });
+
+  it('reads typed text when the box loses focus', () => {
+    const onChange = jest.fn();
+    render(<DatePicker typeable onChange={onChange} />);
+    type('1/2/2027');
+    fireEvent.blur(field());
+    expect(onChange).toHaveBeenCalledWith(new Date(2027, 0, 2));
+  });
+
+  it('puts the date back and says why when the text is not a date', () => {
+    const onChange = jest.fn();
+    render(<DatePicker typeable defaultValue={new Date(2026, 5, 15)} onChange={onChange} />);
+    type('2/31/2026');
+    fireEvent.keyDown(field(), { key: 'Enter' });
+    expect(onChange).not.toHaveBeenCalled();
+    expect(field()).toHaveValue('Jun 15, 2026');
+    expect(screen.getByText('Try a date like 9/25/2026')).toBeInTheDocument();
+  });
+
+  it('refuses a typed date outside minDate and maxDate', () => {
+    const onChange = jest.fn();
+    render(<DatePicker typeable minDate={new Date(2026, 0, 1)} onChange={onChange} />);
+    type('12/31/2025');
+    fireEvent.keyDown(field(), { key: 'Enter' });
+    expect(onChange).not.toHaveBeenCalled();
+    expect(screen.getByText('Pick a date in the allowed range')).toBeInTheDocument();
+  });
+
+  it('Escape drops the typed text', () => {
+    render(<DatePicker typeable defaultValue={new Date(2026, 5, 15)} />);
+    type('7/4');
+    fireEvent.keyDown(field(), { key: 'Escape' });
+    expect(field()).toHaveValue('Jun 15, 2026');
+  });
+
+  it('has no grey overlay, so a click elsewhere still lands', () => {
+    const { container } = render(<DatePicker typeable />);
+    fireEvent.focus(field());
+    expect(container.querySelector('.dropdown-overlay')).toBeNull();
+  });
+});
+
+describe('DatePicker clearable', () => {
+  it('shows an × that empties the field', () => {
+    const onChange = jest.fn();
+    render(<DatePicker clearable defaultValue={new Date(2026, 5, 15)} onChange={onChange} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Clear date' }));
+    expect(onChange).toHaveBeenCalledWith(null);
+    expect(field()).toHaveValue('');
+    expect(screen.queryByRole('button', { name: 'Clear date' })).toBeNull();
+  });
+
+  it('clears when the typed text is emptied', () => {
+    const onChange = jest.fn();
+    render(<DatePicker typeable clearable defaultValue={new Date(2026, 5, 15)} onChange={onChange} />);
+    fireEvent.change(field(), { target: { value: '' } });
+    fireEvent.blur(field());
+    expect(onChange).toHaveBeenCalledWith(null);
+  });
+
+  it('has no × without a date', () => {
+    render(<DatePicker clearable />);
+    expect(screen.queryByRole('button', { name: 'Clear date' })).toBeNull();
+  });
+});
+
+describe('DatePicker calendar keyboard and Today', () => {
+  it('moves between days with the arrow keys, across months', () => {
+    render(<DatePicker defaultValue={new Date(2026, 5, 30)} />);
+    fireEvent.focus(field());
+    const june30 = day('June 30, 2026');
+    expect(june30).toHaveAttribute('tabindex', '0');
+    june30.focus();
+    fireEvent.keyDown(june30, { key: 'ArrowRight' });
+    expect(day('July 1, 2026')).toHaveFocus();
+    fireEvent.keyDown(day('July 1, 2026'), { key: 'ArrowUp' });
+    expect(day('June 24, 2026')).toHaveFocus();
+    fireEvent.keyDown(day('June 24, 2026'), { key: 'PageDown' });
+    expect(day('July 24, 2026')).toHaveFocus();
+  });
+
+  it('does not move onto a day outside the range', () => {
+    render(<DatePicker defaultValue={new Date(2026, 5, 10)} minDate={new Date(2026, 5, 10)} />);
+    fireEvent.focus(field());
+    const june10 = day('June 10, 2026');
+    june10.focus();
+    fireEvent.keyDown(june10, { key: 'ArrowLeft' });
+    expect(june10).toHaveFocus();
+  });
+
+  it('chooses today with showToday', () => {
+    const onChange = jest.fn();
+    render(<DatePicker showToday onChange={onChange} />);
+    fireEvent.focus(field());
+    fireEvent.click(screen.getByRole('button', { name: 'Today' }));
+    const now = new Date();
+    expect(onChange).toHaveBeenCalledWith(new Date(now.getFullYear(), now.getMonth(), now.getDate()));
+  });
+});

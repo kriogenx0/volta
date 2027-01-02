@@ -76,6 +76,18 @@ $calendar-size: 40px;
     }
   }
 
+  // Only groups the days for the arrow keys; the days still float in rows of seven
+  .calendar-grid
+  {
+    display: contents;
+  }
+
+  .calendar-footer
+  {
+    clear: both;
+    padding-top: var(--v-space-2);
+  }
+
   .cal-prev
   {
     float: left;
