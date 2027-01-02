@@ -20,6 +20,14 @@ describe('Calendar', () => {
     expect(days()[0]).toHaveAccessibleName('June 1, 2026');
   });
 
+  it('names the weekdays above the days, Sunday first, hidden from screen readers', () => {
+    const { container } = render(<Calendar date={new Date(2026, 5, 15)} />);
+    const row = container.querySelector('.calendar-weekdays');
+    expect(row).toHaveAttribute('aria-hidden', 'true');
+    expect([...row.querySelectorAll('abbr')].map((a) => a.textContent).join('')).toBe('SMTWTFS');
+    expect(row.querySelector('abbr')).toHaveAttribute('title', 'Sunday');
+  });
+
   it('shows all 31 days of a month when the date is the 31st', () => {
     render(<Calendar date={new Date(2026, 0, 31)} />);
     expect(days()).toHaveLength(31);

@@ -15,6 +15,9 @@ import range from '../../util/range';
 const YEARS_BACK = 100;
 const YEARS_AHEAD = 20;
 
+// Sunday first, matching the blank cells before the 1st
+const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
 const sameDay = (a, b) => Boolean(a && b)
   && a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
 
@@ -191,10 +194,12 @@ const Calendar = ({ date, minDate, maxDate, onDateSelect, showToday = false }) =
           />
         </span>
       </div>
+      <div className='calendar-weekdays' aria-hidden='true'>
+        {WEEKDAYS.map((name) => <abbr key={name} title={name}>{name[0]}</abbr>)}
+      </div>
       <div className='calendar-grid' ref={gridRef} onKeyDown={handleKeyDown}>
         {renderCalendarMonth()}
       </div>
-      <div className='clear' />
       {showToday && (
         <div className='calendar-footer'>
           <Button variant='link' size='small' disabled={isOutOfRange(today)} onClick={selectToday}>Today</Button>
