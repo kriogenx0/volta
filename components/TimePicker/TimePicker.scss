@@ -111,4 +111,15 @@
       font-weight: 500;
     }
   }
+
+  // On a phone every box, list entry and the am or pm switch is a 44px touch target
+  @include mobile
+  {
+    .time_picker-input,
+    .time_picker-option,
+    .volta-segmented_control-option
+    {
+      min-height: 44px;
+    }
+  }
 }
