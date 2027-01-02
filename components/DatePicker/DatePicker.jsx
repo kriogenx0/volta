@@ -44,6 +44,7 @@ const DatePicker = ({
   typeable = false,
   clearable = false,
   showToday = false,
+  parseDate: parseText = null,
   value: controlledValue,
   ...inputProps
 }) => {
@@ -99,7 +100,7 @@ const DatePicker = ({
       if (clearable && isDate(value)) report(null);
       return;
     }
-    const date = parseTyped(text, format);
+    const date = parseText ? parseText(text) : parseTyped(text, format);
     const outside = date && ((isDate(minDate) && date < startOfDay(minDate)) || (isDate(maxDate) && date > endOfDay(maxDate)));
     if (!date || outside) {
       setTypeError(isDate(minDate) || isDate(maxDate) ? 'Pick a date in the allowed range' : 'Try a date like 9/25/2026');
@@ -199,6 +200,8 @@ DatePicker.propTypes = {
   clearable: PropTypes.bool,
   // A "Today" button under the calendar
   showToday: PropTypes.bool,
+  // With typeable: (text) => Date or null, to read typed text your own way
+  parseDate: PropTypes.func,
 };
 
 // DateInput is another name for DatePicker, kept for existing callers.

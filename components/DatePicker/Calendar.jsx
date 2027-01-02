@@ -172,10 +172,10 @@ const Calendar = ({ date, minDate, maxDate, onDateSelect, showToday = false }) =
   return (
     <div className='volta-date_picker_calendar'>
       <div>
-        <Button className='cal-prev' size='small' aria-label='Previous month' onClick={handlePreviousClick}>
+        <Button className='cal-prev' size='small' aria-label='Previous month' disabled={isDate(minDate) && new Date(dater.year(), dater.month() - 1, 1) <= startOfDay(minDate)} onClick={handlePreviousClick}>
           &larr;
         </Button>
-        <Button className='cal-next' size='small' aria-label='Next month' onClick={handleNextClick}>
+        <Button className='cal-next' size='small' aria-label='Next month' disabled={isDate(maxDate) && new Date(dater.year(), dater.month(), 1) > endOfDay(maxDate)} onClick={handleNextClick}>
           &rarr;
         </Button>
         <Button className='cal-month' variant='link' size='small' title='Show the current month' onClick={handleMonthClick}>

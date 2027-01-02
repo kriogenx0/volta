@@ -38,6 +38,7 @@ import { DatePicker, CalendarMini, DateFormat } from 'volta';
 | `typeable` | `bool` | `false` | The user can type a date: `M/D/YYYY` (or `-` or `.` between; a two-digit year means 20xx), `YYYY-MM-DD`, or `format`. It is used on Enter, on leaving the box and when the calendar closes. Text that isn't a date, or is outside `minDate` and `maxDate`, puts the date back and shows why under the box. Escape drops the typed text; the down arrow opens the calendar. There is no grey overlay, so a click on another field lands. |
 | `clearable` | `bool` | `false` | An × inside the box, shown when there is a date, that empties it (`onChange(null)`). With `typeable`, emptying the text does the same. |
 | `showToday` | `bool` | `false` | A "Today" button under the calendar that chooses today (disabled when today is outside the range). |
+| `parseDate` | `function` | | With `typeable`: `(text) => Date` or `null`, to read typed text your own way instead of the formats above. |
 | `className` | `string` | `''` | Added to the root. |
 | `data-qa-id` | `string` | | Prefix for the automated-test hook on the field (`<prefix>_DatePicker`). |
 
@@ -55,7 +56,7 @@ Any other prop goes to the text box through `TextField` (`label`, `placeholder`,
 | `onDateSelect` | `function` | | Called with a `Date` for the chosen day. |
 | `showToday` | `bool` | `false` | A "Today" button under the grid. |
 
-One day takes Tab focus: the chosen day, or the 1st. The arrow keys move a day or a week, Home and End go to the start and end of the week, and Page Up and Page Down move a month, changing the month shown when they run off it. Days outside the range are skipped.
+One day takes Tab focus: the chosen day, or the 1st. The arrow keys move a day or a week, Home and End go to the start and end of the week, and Page Up and Page Down move a month, changing the month shown when they run off it. Days outside the range are skipped, and the month arrows stop at the months of `minDate` and `maxDate`.
 
 ## DateFormat
 

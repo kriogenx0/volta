@@ -284,3 +284,20 @@ describe('DatePicker calendar keyboard and Today', () => {
     expect(onChange).toHaveBeenCalledWith(new Date(now.getFullYear(), now.getMonth(), now.getDate()));
   });
 });
+
+describe('DatePicker parseDate and month limits', () => {
+  it('reads typed text with its own parseDate', () => {
+    const onChange = jest.fn();
+    render(<DatePicker typeable parseDate={(text) => (text === 'xmas' ? new Date(2026, 11, 25) : null)} onChange={onChange} />);
+    fireEvent.change(field(), { target: { value: 'xmas' } });
+    fireEvent.keyDown(field(), { key: 'Enter' });
+    expect(onChange).toHaveBeenCalledWith(new Date(2026, 11, 25));
+  });
+
+  it('stops the month arrows at minDate and maxDate', () => {
+    render(<DatePicker defaultValue={new Date(2026, 8, 15)} minDate={new Date(2026, 8, 10)} maxDate={new Date(2026, 8, 20)} />);
+    fireEvent.focus(field());
+    expect(screen.getByRole('button', { name: 'Previous month' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Next month' })).toBeDisabled();
+  });
+});
